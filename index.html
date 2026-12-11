@@ -663,15 +663,6 @@ button.try-line:hover{text-decoration:underline}
 .badge-legend{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;font-size:.82rem;color:var(--ink-2);margin:2px 0 4px}
 .badge-legend .badge{margin-left:0}
 .badge-legend .bl-item{display:inline-flex;align-items:center;gap:7px}
-/* touch ripple: a visible ring answers every tap, chips / buttons / cards */
-.job-chip,.btn,.card,.sim-bit{position:relative}
-.ripple{
-  position:absolute;border-radius:50%;pointer-events:none;z-index:2;
-  background:radial-gradient(circle,rgba(46,230,168,.45) 0%,rgba(46,230,168,.18) 55%,transparent 72%);
-  transform:translate(-50%,-50%) scale(0);opacity:.9;
-  animation:rip .55s ease-out forwards;
-}
-@keyframes rip{to{transform:translate(-50%,-50%) scale(1);opacity:0}}
 .job-chip,.btn,.card-act{overflow:hidden}
 .card{overflow:hidden}
 .gen-errors{color:var(--danger);font-size:.86rem;display:grid;gap:2px;margin-top:8px}
@@ -2320,28 +2311,6 @@ function renderJobs(){
     bar.appendChild(b);
   });
 }
-/* touch ripple: every tap on a chip / button / card / sim bit gets a visible
-   expanding ring at the exact touch point, so clicks read on touchscreens
-   where there is no hover and no cursor */
-document.addEventListener("pointerdown", function(e){
-  if (reducedMotionQ) return;
-  if (!e.target || !e.target.closest) return;
-  /* the ripple belongs to the exact control tapped: a button inside a card
-     ripples itself, never the whole card behind it */
-  var el = e.target.closest(".card-act,.job-chip,.btn,.sim-bit");
-  if (!el && !e.target.closest("button, a")) el = e.target.closest(".card");
-  if (!el) return;
-  var r = el.getBoundingClientRect();
-  if (!r.width || !r.height) return;
-  var d = Math.max(r.width, r.height) * 1.1;
-  var s = document.createElement("span");
-  s.className = "ripple"; s.setAttribute("aria-hidden","true");
-  s.style.width = s.style.height = d + "px";
-  s.style.left = (e.clientX - r.left) + "px";
-  s.style.top = (e.clientY - r.top) + "px";
-  el.appendChild(s);
-  setTimeout(function(){ if (s.parentNode) s.parentNode.removeChild(s); }, 600);
-}, { passive: true });
 /* honest headline count: reusable (clear SPDX license) + reference listings,
    never one blended "ready to reuse" total */
 var pcEl = document.getElementById("pkgCount");
