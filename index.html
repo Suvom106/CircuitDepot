@@ -517,9 +517,12 @@ pre.code{max-width:100%}
 .bem-loop h3{font-size:1.05rem;margin-bottom:8px}
 .bem-loop p{color:var(--ink-2);font-size:.93rem;max-width:52rem}
 .bem-loop b{color:var(--mint)}
-.detail-nav{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:6px;background:var(--panel);padding:10px 0 8px;border-bottom:1px solid var(--line);margin-top:14px}
-.detail-nav button{font:inherit;font-size:.8rem;font-weight:700;cursor:pointer;color:var(--ink-2);background:var(--panel-2);border:1px solid var(--line);border-radius:999px;padding:5px 12px;min-height:2.75rem}
+.detail-nav{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:4px;background:var(--panel);padding:6px 0 6px;border-bottom:1px solid var(--line);margin-top:10px}
+.detail-nav button{font:inherit;font-size:.72rem;font-weight:700;line-height:1.2;letter-spacing:.01em;cursor:pointer;color:var(--ink-2);background:var(--panel-2);border:1px solid var(--line);border-radius:999px;padding:3px 9px;min-height:1.75rem}
 .detail-nav button:hover{color:var(--ink);border-color:rgba(46,230,168,.4)}
+.detail-in .btn{font-size:.78rem;font-weight:700;padding:5px 12px;min-height:2rem;border-radius:999px}
+.detail-in .copy-row{gap:6px;margin-top:8px}
+.detail-in .copy-note{font-size:.78rem}
 .gate-box{border-radius:var(--radius-s);padding:12px 14px;font-size:.9rem;margin-top:10px;border:1px solid var(--line);background:var(--panel-2)}
 .gate-box.ok{background:var(--mint-soft);border-color:transparent}
 .gate-box.warn{background:rgba(240,146,127,.10);border-color:rgba(240,146,127,.35)}
@@ -612,6 +615,8 @@ footer ul a{display:inline-flex;align-items:center;min-height:2.75rem;padding:2p
 .badge.none{background:transparent;color:var(--ink-3)}
 .card-foot{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .try-line{margin-left:auto;font-weight:700;color:var(--mint);font-size:.9rem;white-space:nowrap}
+button.try-line{font-family:inherit;background:none;border:0;cursor:pointer;padding:8px 4px;margin-top:-8px;margin-bottom:-8px;margin-right:-4px;border-radius:8px;min-height:2.5rem}
+button.try-line:hover{text-decoration:underline}
 .basics{
   margin-top:16px;border:1px dashed var(--line-strong);border-radius:var(--radius);
   background:var(--panel);padding:4px 16px 16px;
@@ -667,7 +672,7 @@ footer ul a{display:inline-flex;align-items:center;min-height:2.75rem;padding:2p
   animation:rip .55s ease-out forwards;
 }
 @keyframes rip{to{transform:translate(-50%,-50%) scale(1);opacity:0}}
-.job-chip,.btn{overflow:hidden}
+.job-chip,.btn,.card-act{overflow:hidden}
 .card{overflow:hidden}
 .gen-errors{color:var(--danger);font-size:.86rem;display:grid;gap:2px;margin-top:8px}
 .gen-errors:empty{display:none}
@@ -760,9 +765,10 @@ footer ul a{display:inline-flex;align-items:center;min-height:2.75rem;padding:2p
 .tray-chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
 .tray-actions{display:flex;flex-wrap:wrap;gap:7px}
 .tray-actions .btn{padding:7px 14px;font-size:.88rem;min-height:2.6rem}
-.toast-wrap{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(86px + var(--bottom-pad));z-index:90;display:grid;gap:7px;justify-items:center;pointer-events:none;width:min(92vw,480px)}
-@media(min-width:760px){.toast-wrap{bottom:28px}}
-.toast{background:#EAF7F0;color:#0A2A1E;border-radius:999px;padding:9px 18px;font-weight:700;font-size:.9rem;box-shadow:0 12px 30px rgba(0,0,0,.45);text-align:center}
+.toast-wrap{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + var(--bottom-pad));z-index:90;display:flex;justify-content:center;pointer-events:none;width:auto;max-width:92vw}
+@media(min-width:760px){.toast-wrap{bottom:24px}}
+.toast{background:#EAF7F0;color:#0A2A1E;border-radius:999px;padding:6px 13px;font-weight:700;font-size:.78rem;line-height:1.25;box-shadow:0 6px 18px rgba(0,0,0,.4);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:86vw;animation:toastIn .18s ease-out}
+@keyframes toastIn{from{opacity:0;transform:translateY(6px) scale(.96)}to{opacity:1;transform:none}}
 .kbd-hint{font-size:.8rem;color:var(--ink-3)} .kbd-hint kbd{font-family:var(--font-mono);background:var(--panel-3);border:1px solid var(--line-strong);border-radius:5px;padding:1px 6px;color:var(--ink)}
 .exchange-box{margin-top:12px;border:1px dashed var(--line-strong);border-radius:12px;padding:12px}
 .exchange-box label{font-size:.72rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);display:block;margin-bottom:6px}
@@ -994,12 +1000,12 @@ footer ul a{display:inline-flex;align-items:center;min-height:2.75rem;padding:2p
           <span class="publish-kicker" data-i18n="pubKicker">Publish · For builders</span>
           <div class="publish-head">
             <h2 id="publishTitle"><span data-i18n="pubTitle">Publish a package</span> <em data-i18n="pubTitleEm">— share your circuit</em></h2>
-            <p data-i18n="pubSub">Publishing runs through the public GitHub repo: one folder per package version, submitted as a pull request. Fork it, add your folder, open a PR — CI validates it.</p>
+            <p data-i18n="pubSub">Publishing will run through a public GitHub repo: one folder per package version, submitted as a pull request. The repo isn't public yet, so publishing isn't open today — the steps below show how it will work, and the generator already drafts a starting manifest.</p>
           </div>
           <div class="publish-actions">
             <a class="btn primary" href="#tools" data-i18n="pubCtaManifest">Draft a manifest →</a>
             <a class="btn" href="#publish-steps" data-i18n="pubCtaSteps">See the 4 steps</a>
-            <a class="btn" href="https://github.com/Suvom106/CircuitDepot" target="_blank" rel="noopener" data-i18n="pubNotify">Open the GitHub repo</a>
+            <a class="btn" href="https://x.com/Zexo_hype" target="_blank" rel="noopener" data-i18n="pubNotify">Get notified when the repo opens</a>
             <a class="btn ghost" href="#registry" data-i18n="pubCtaBrowse">Browse circuits first</a>
           </div>
           <div class="publish-meta">
@@ -1013,7 +1019,7 @@ footer ul a{display:inline-flex;align-items:center;min-height:2.75rem;padding:2p
             <div class="step">
               <span class="n">01</span>
               <h3 data-i18n="s1T">Fork and add your folder</h3>
-              <p data-i18n="s1B">Fork the registry repo and add your design in a new folder. A published name and version never change: fixes ship as a new version.</p>
+              <p data-i18n="s1B">Fork the registry repo when it opens and add your design in a new folder. A published name and version never change: fixes ship as a new version.</p>
               <ul><li><code>packages/&lt;name&gt;/&lt;version&gt;/manifest.json</code></li><li><code>README.md</code> · <code>README.zh-CN.md</code></li></ul>
             </div>
             <div class="step">
@@ -1328,8 +1334,8 @@ en:{
   pubCtaManifest:"Draft a manifest →", pubCtaSteps:"See the 4 steps", pubCtaBrowse:"Browse circuits first",
   pubMeta1B:"4 steps", pubMeta1:"from folder to merged PR", pubMeta2B:"CI-checked", pubMeta2:"schema, hash & on-chain proof", pubMeta3B:"Immutable", pubMeta3:"name + version never change",
   pubStepsLabel:"How publishing works", pubBottomT:"Ready to publish? Start with a manifest.", pubBottomB:"The generator drafts a manifest in seconds. Copy it, fill in the netlist hex and hash from your real TAP-02 encoding, and open your PR when the repo opens.", pubBottomCta:"Open manifest generator →",
-  pubSub:"Publishing runs through the public GitHub repo: one folder per package version, submitted as a pull request. Fork it, add your folder, open a PR — CI validates it.",
-  s1T:"Fork and add your folder", s1B:"Fork the registry repo and add your design in a new folder. A published name and version never change: fixes ship as a new version.",
+  pubSub:"Publishing will run through a public GitHub repo: one folder per package version, submitted as a pull request. The repo isn't public yet, so publishing isn't open today — the steps below show how it will work, and the generator already drafts a starting manifest.",
+  s1T:"Fork and add your folder", s1B:"Fork the registry repo when it opens and add your design in a new folder. A published name and version never change: fixes ship as a new version.",
   s2T:"Write the manifest", s2B:"One JSON file: bilingual title and description, pins, the TAP-02 netlist, test vectors, deployments, provenance. Copy any seed package's manifest as a starting point.",
   s3T:"Open the pull request", s3B:"CI runs before anyone reviews. The author owns later updates via CODEOWNERS; a maintainer merges. Bad releases are marked deprecated, never silently deleted.",
   s4T:"What CI checks",
@@ -1403,7 +1409,7 @@ en:{
   tryIt:"Try it", viewIt:"View details",
   deepTitle:"For builders: the deep dive",
   deepSub:"Everything past the first screen, collapsed: the verified commons, the 3-minute demo, the future plan and BEM loop, honest metrics, compatibility, builder tools, and the TAP-02 format. Open only what you need.",
-  pubNotify:"Open the GitHub repo",
+  pubNotify:"Get notified when the repo opens",
   legendOnChain:"deployment read live, hash + block pinned", legendTested:"every input checked in the evaluator", legendListed:"manifest only, not yet checked",
   clearAll:"Clear search & filters", resetFilters:"Reset search & filters",
   schemaTitle:"Manifest schema & registry rules",
@@ -1487,9 +1493,9 @@ zh:{
   pubTitle:"发布电路包", pubTitleEm:"—— 分享你的电路", pubKicker:"发布 · 面向开发者",
   pubCtaManifest:"起草清单 →", pubCtaSteps:"查看 4 个步骤", pubCtaBrowse:"先浏览电路",
   pubMeta1B:"4 步", pubMeta1:"从文件夹到合并 PR", pubMeta2B:"CI 已检查", pubMeta2:"模式、哈希与链上证明", pubMeta3B:"不可变", pubMeta3:"名称 + 版本永不更改",
-  pubStepsLabel:"发布如何运作", pubBottomT:"准备发布？从清单开始。", pubBottomB:"生成器几秒内起草一份清单。复制它，填入真实 TAP-02 编码的网表十六进制与哈希，即可提交 PR。", pubBottomCta:"打开清单生成器 →",
-  pubSub:"发布通过公开的 GitHub 仓库进行：每个版本一个文件夹，以拉取请求（PR）提交。Fork 仓库，添加你的文件夹，提交 PR——CI 会自动验证。",
-  s1T:"Fork 并添加你的文件夹", s1B:"Fork 仓库并在新文件夹下添加你的设计。已发布的名称与版本永不更改，修复以新版本发布。",
+  pubStepsLabel:"发布如何运作", pubBottomT:"准备发布？从清单开始。", pubBottomB:"生成器几秒内起草一份清单。复制它，填入真实 TAP-02 编码的网表十六进制与哈希，仓库公开后即可提交 PR。", pubBottomCta:"打开清单生成器 →",
+  pubSub:"发布将通过公开的 GitHub 仓库进行：每个版本一个文件夹，以拉取请求（PR）提交。仓库尚未公开，今天还不能发布——下方步骤展示了运作方式，生成器已可起草起始清单。",
+  s1T:"Fork 并添加你的文件夹", s1B:"仓库公开后，Fork 它并在新文件夹下添加你的设计。已发布的名称与版本永不更改，修复以新版本发布。",
   s2T:"编写清单文件", s2B:"一个 JSON 文件：双语标题与说明、引脚、TAP-02 网表、测试向量、部署与来源。复制任意种子包的清单即可作为起点。",
   s3T:"提交拉取请求", s3B:"CI 先于评审在 PR 上运行。作者通过 CODEOWNERS 负责后续更新，由维护者合并。有问题的版本标记为弃用，永不悄悄删除。",
   s4T:"CI 检查什么",
@@ -1563,7 +1569,7 @@ zh:{
   tryIt:"试一试", viewIt:"查看详情",
   deepTitle:"开发者专区：深入细节",
   deepSub:"第一屏之后的一切，都已折叠收起：为什么这是一个已验证的公共资源库、3 分钟演示流程、未来计划（含 BEM 循环与诚实指标）、兼容性、开发者工具，以及底层的 TAP-02 格式。只打开你需要看的部分。",
-  pubNotify:"打开 GitHub 仓库",
+  pubNotify:"仓库公开时通知我",
   legendOnChain:"部署已实时读取，哈希与区块已固定", legendTested:"每种输入都已在求值器中检查", legendListed:"只有清单，尚未检查",
   clearAll:"清除搜索与筛选", resetFilters:"重置搜索与筛选",
   schemaTitle:"清单模式与注册库规则",
@@ -2039,21 +2045,21 @@ function cardHTML(p){
   var icoSave = '<svg viewBox="0 0 24 24" fill="'+(saved?'currentColor':'none')+'" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 21l-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>';
   var icoCmp = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="7" height="16" rx="1"/><rect x="14" y="4" width="7" height="16" rx="1"/></svg>';
   var icoCopy = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>';
-  return '<article class="card" data-open="'+p.id+'" tabindex="0" role="button" aria-label="'+esc(p.title[lang])+' — '+(canTry?'try it':'view details')+'">'
-    + '<span class="card-top"><h3>'+esc(p.title[lang])+'</h3>'+badgeFor(p)+'</span>'
-    + '<span class="desc">'+esc(firstSentence(p.desc[lang]))+'</span>'
-    + '<span class="chipset"><span class="chip gates">'+gateLabel(p)+'</span>'+chainChips(p)
+  return '<article class="card" data-open="'+p.id+'">'
+    + '<div class="card-top"><h3>'+esc(p.title[lang])+'</h3>'+badgeFor(p)+'</div>'
+    + '<p class="desc">'+esc(firstSentence(p.desc[lang]))+'</p>'
+    + '<div class="chipset"><span class="chip gates">'+gateLabel(p)+'</span>'+chainChips(p)
     + (isRef ? '<span class="chip">'+t("refListing")+'</span>' : '')
     + (usedByList(p).length ? '<span class="chip">'+t("usedByT")+' · '+usedByList(p).length+'</span>' : '')
-    + (!isSpdxLicense(p) ? '<span class="chip">'+(lang==="zh"?"仅供引用":"Reference-only")+'</span>' : '')+'</span>'
-    + '<span class="card-meta"><span>'+esc(p.license)+'</span><span>· '+esc(p.author)+'</span></span>'
-    + '<span class="card-foot"><span class="card-meta"><span>'+p.inputs.length+' in · '+(p.outApprox || p.outputs.length)+' out</span></span>'
-    + '<span class="try-line">'+(canTry ? t("tryIt") : t("viewIt"))+' →</span></span>'
-    + '<span class="card-actions">'
+    + (!isSpdxLicense(p) ? '<span class="chip">'+(lang==="zh"?"仅供引用":"Reference-only")+'</span>' : '')+'</div>'
+    + '<div class="card-meta"><span>'+esc(p.license)+'</span><span>· '+esc(p.author)+'</span></div>'
+    + '<div class="card-foot"><span class="card-meta"><span>'+p.inputs.length+' in · '+(p.outApprox || p.outputs.length)+' out</span></span>'
+    + '<button type="button" class="try-line try-btn" data-act="open" data-id="'+p.id+'">'+(canTry ? t("tryIt") : t("viewIt"))+' →</button></div>'
+    + '<div class="card-actions">'
     + '<button type="button" class="card-act'+(saved?' is-saved':'')+'" data-act="save" data-id="'+p.id+'" aria-pressed="'+(saved?'true':'false')+'">'+icoSave+(lang==="zh"?"保存":"Save")+'</button>'
     + '<button type="button" class="card-act" data-act="select" data-id="'+p.id+'" aria-pressed="'+(sel?'true':'false')+'">'+icoCmp+(lang==="zh"?"比较":"Compare")+'</button>'
     + '<button type="button" class="card-act" data-act="copy" data-id="'+p.id+'">'+icoCopy+(isSpdxLicense(p) ? (lang==="zh"?"复制 REF":"Copy REF") : (lang==="zh"?"REF · 仅供引用":"REF · reference only"))+'</button>'
-    + '</span></article>';
+    + '</div></article>';
 }
 function renderGrid(){
   var q = document.getElementById("q").value.trim().toLowerCase();
@@ -2138,26 +2144,38 @@ function renderGrid(){
     if (!g) return;
     var cards = g.querySelectorAll("[data-open]");
     for (var i=0;i<cards.length;i++){
-      cards[i].addEventListener("click", function(e){
-        if (e.target && e.target.closest && e.target.closest("[data-act]")) return;
-        var id = this.getAttribute("data-open"), self = this;
-        if (window.CD3D) window.CD3D.pulse();
-        if (window.CD3D2) window.CD3D2.pulse();
-        if (reducedMotionQ){ openDetail(id); return; }
-        self.classList.add("card-opening");
-        setTimeout(function(){ self.classList.remove("card-opening"); openDetail(id); }, 150);
-      });
-      cards[i].addEventListener("keydown", function(e){
-        if (e.target !== this) return;
-        if (e.key==="Enter" || e.key===" "){ e.preventDefault(); openDetail(this.getAttribute("data-open")); }
-      });
       if (window.attachCardTilt) window.attachCardTilt(cards[i]);
-      cards[i].classList.add("rise");
-      cards[i].style.setProperty("--i", i);
-      cards[i].style.animationDelay = Math.min(i*55, 330)+"ms";
+      /* state-only updates (Save / Compare) set __cdNoAnim so one tap does
+         not re-animate — and visually "click" — every other card */
+      if (!window.__cdNoAnim){
+        cards[i].classList.add("rise");
+        cards[i].style.setProperty("--i", i);
+        cards[i].style.animationDelay = Math.min(i*55, 330)+"ms";
+      }
     }
   });
+  window.__cdNoAnim = false;
 }
+/* Card open: ONE delegated listener per grid, bound once and never re-bound
+   on re-render. Clicks that start on any inner control are ignored here —
+   those controls handle themselves in the capture-phase action handler —
+   so a tap on Save / Compare / Copy / View lands only on that button and
+   can never also open the card or reach a neighbouring card. */
+[grid, gridBasics].forEach(function(g){
+  if (!g || g._openWired) return;
+  g._openWired = true;
+  g.addEventListener("click", function(e){
+    if (e.target && e.target.closest && e.target.closest("button, a, input, select, textarea, [data-act]")) return;
+    var card = e.target && e.target.closest ? e.target.closest("[data-open]") : null;
+    if (!card || !g.contains(card)) return;
+    var id = card.getAttribute("data-open");
+    if (window.CD3D) window.CD3D.pulse();
+    if (window.CD3D2) window.CD3D2.pulse();
+    if (reducedMotionQ){ openDetail(id); return; }
+    card.classList.add("card-opening");
+    setTimeout(function(){ card.classList.remove("card-opening"); openDetail(id); }, 150);
+  });
+});
 /* ---- scroll helper: land a target just below the sticky top bar ----
    Robust version: measure after layout (double rAF), then a correction
    pass ~450ms later re-lands the target if an opened <details>, a
@@ -2307,7 +2325,11 @@ function renderJobs(){
    where there is no hover and no cursor */
 document.addEventListener("pointerdown", function(e){
   if (reducedMotionQ) return;
-  var el = e.target && e.target.closest ? e.target.closest(".job-chip,.btn,.card,.sim-bit") : null;
+  if (!e.target || !e.target.closest) return;
+  /* the ripple belongs to the exact control tapped: a button inside a card
+     ripples itself, never the whole card behind it */
+  var el = e.target.closest(".card-act,.job-chip,.btn,.sim-bit");
+  if (!el && !e.target.closest("button, a")) el = e.target.closest(".card");
   if (!el) return;
   var r = el.getBoundingClientRect();
   if (!r.width || !r.height) return;
@@ -3309,11 +3331,14 @@ window.CDUX = window.CDUX || { favs:{}, selected:[], view:"grid", sort:"featured
 var CDUX = window.CDUX;
 function uxToast(msg){
   var w = document.getElementById("toastWrap"); if(!w) return;
+  /* one mini toast at a time: a new tap replaces the old one, never stacks */
+  w.innerHTML = "";
   var el = document.createElement("div"); el.className="toast"; el.textContent=msg; w.appendChild(el);
-  setTimeout(function(){ if(el.parentNode) el.parentNode.removeChild(el); }, 2600);
+  clearTimeout(uxToast._t);
+  uxToast._t = setTimeout(function(){ if(el.parentNode) el.parentNode.removeChild(el); }, 1700);
 }
 function uxCopy(txt, msg){
-  function done(ok){ uxToast(ok ? (msg||"Copied") : "Copy failed — long-press to copy manually"); }
+  function done(ok){ uxToast(ok ? (msg||"Copied ✓") : "Copy failed"); }
   if (navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(function(){done(true);},function(){done(false);}); }
   else { var ta=document.createElement("textarea"); ta.value=txt; document.body.appendChild(ta); ta.select(); var ok=false; try{ok=document.execCommand("copy");}catch(e){} document.body.removeChild(ta); done(ok); }
 }
@@ -3331,21 +3356,38 @@ function refreshTray(){
   if (sc) sc.innerHTML = "Saved <b>"+Object.keys(CDUX.favs).length+"</b> · Selected <b>"+n+"</b>";
   var co = document.getElementById("exchangeCodeOut"); if(co) co.textContent = collectionCode();
 }
+/* Update ONLY the tapped package's buttons in place — no grid re-render,
+   so one tap can never flash, animate or change any other card. */
+function syncActBtns(id){
+  var on = !!CDUX.favs[id];
+  var saves = document.querySelectorAll('[data-act="save"][data-id="'+id+'"],[data-detail-act="save"][data-id="'+id+'"]');
+  for (var i=0;i<saves.length;i++){
+    saves[i].classList.toggle("is-saved", on);
+    saves[i].setAttribute("aria-pressed", on?"true":"false");
+    var svg = saves[i].querySelector("svg"); if (svg) svg.setAttribute("fill", on?"currentColor":"none");
+  }
+  var selOn = CDUX.selected.indexOf(id)>=0;
+  var sels = document.querySelectorAll('[data-act="select"][data-id="'+id+'"],[data-detail-act="select"][data-id="'+id+'"]');
+  for (var j=0;j<sels.length;j++) sels[j].setAttribute("aria-pressed", selOn?"true":"false");
+}
 function toggleSelect(id){
   var i = CDUX.selected.indexOf(id);
-  if (i>=0) CDUX.selected.splice(i,1);
-  else { if (CDUX.selected.length>=4){ uxToast("Compare holds up to 4 — remove one first"); return; } CDUX.selected.push(id); uxToast(pkgTitle(id)+" added to compare"); }
-  refreshTray(); renderGrid();
+  if (i>=0){ CDUX.selected.splice(i,1); uxToast("Removed"); }
+  else { if (CDUX.selected.length>=4){ uxToast("Max 4 — remove one first"); return; } CDUX.selected.push(id); uxToast("Added ✓"); }
+  refreshTray(); syncActBtns(id);
 }
 function toggleSave(id){
-  if (CDUX.favs[id]){ delete CDUX.favs[id]; uxToast("Removed from saved"); } else { CDUX.favs[id]=1; uxToast("Saved — find it with ‘Saved only’"); }
-  refreshTray(); renderGrid();
+  if (CDUX.favs[id]){ delete CDUX.favs[id]; uxToast("Removed"); } else { CDUX.favs[id]=1; uxToast("Saved ✓"); }
+  refreshTray();
+  /* only the Saved-only filter view needs a re-render (an unsaved card must
+     leave the list) — and even then without the entrance animation */
+  if (CDUX.savedOnly){ window.__cdNoAnim = true; renderGrid(); } else syncActBtns(id);
 }
 function exportJSON(ids, filename){
   var data = ids.map(function(id){ var p=pkgById(id); return p ? manifestFor(p) : {id:id}; });
   var blob = new Blob([JSON.stringify(data,null,2)],{type:"application/json"}); var url=URL.createObjectURL(blob);
   var a=document.createElement("a"); a.href=url; a.download=filename; document.body.appendChild(a); a.click(); document.body.removeChild(a);
-  setTimeout(function(){URL.revokeObjectURL(url);},600); uxToast("Exported "+ids.length+" package(s) as JSON");
+  setTimeout(function(){URL.revokeObjectURL(url);},600); uxToast("Exported ✓");
 }
 function loadExchange(raw){
   if(!raw) return;
@@ -3353,12 +3395,15 @@ function loadExchange(raw){
   var m = s.match(/compare=([a-z0-9,\-]+)/i); if(m) s=m[1];
   m = s.match(/pkg=([a-z0-9\-]+)/i); if(m && s.indexOf(",")<0) s=m[1];
   var ids = s.split(",").map(function(x){return x.trim();}).filter(function(x){return !!pkgById(x);});
-  if(!ids.length){ uxToast("No known package in that code — check it and try again"); return; }
-  CDUX.selected = ids.slice(0,4); refreshTray(); renderGrid();
-  uxToast("Loaded "+CDUX.selected.length+" package(s) into compare");
+  if(!ids.length){ uxToast("Invalid code"); return; }
+  CDUX.selected = ids.slice(0,4); refreshTray(); window.__cdNoAnim = true; renderGrid();
+  uxToast("Loaded ✓");
   var rl=document.getElementById("resultLine"); if(rl && window.scrollToTarget) scrollToTarget(rl);
 }
-/* card + detail actions (event delegation, survives re-renders) */
+/* Card + detail actions, CAPTURE phase: this runs before any card / grid
+   click handler and stops the event, so a button tap is handled by that
+   button alone — it can never bubble into the card-open handler behind it
+   or into any other card. */
 document.addEventListener("click", function(e){
   var actBtn = e.target && e.target.closest ? e.target.closest("[data-act],[data-detail-act]") : null;
   if(!actBtn) return;
@@ -3367,9 +3412,10 @@ document.addEventListener("click", function(e){
   var id = actBtn.getAttribute("data-id"); if(!id) return;
   if (act==="save") toggleSave(id);
   else if (act==="select") toggleSelect(id);
-  else if (act==="copy"){ var p=pkgById(id); if(p && window.copyText){ var note=document.createElement("span"); copyText(reuseSnippetFor(p), note); uxToast(isSpdxLicense(p) ? "REF snippet copied for "+id : "REF format copied for "+id+" — reference only, check its license before reuse"); } }
+  else if (act==="copy"){ var p=pkgById(id); if(p) uxCopy(reuseSnippetFor(p), "Copied ✓"); }
+  else if (act==="open") openDetail(id);
   else if (act==="download") exportJSON([id], id+"-manifest.json");
-});
+}, true);
 /* toolbar wiring */
 (function(){
   var mt = document.getElementById("moreToggle"), mp = document.getElementById("morePanel");
@@ -3382,29 +3428,29 @@ document.addEventListener("click", function(e){
   for (var i=0;i<segBtns.length;i++) segBtns[i].addEventListener("click", function(){
     CDUX.view = this.getAttribute("data-view");
     for (var j=0;j<segBtns.length;j++) segBtns[j].setAttribute("aria-pressed", segBtns[j]===this?"true":"false");
-    renderGrid(); uxToast("View: "+CDUX.view);
+    renderGrid();
   });
   var sortSel = document.getElementById("sortSel");
   if (sortSel) sortSel.addEventListener("change", function(){ CDUX.sort=this.value; renderGrid(); });
   var so = document.getElementById("savedOnlyBtn");
-  if (so) so.addEventListener("click", function(){ CDUX.savedOnly=!CDUX.savedOnly; this.setAttribute("aria-pressed", CDUX.savedOnly?"true":"false"); renderGrid(); if(CDUX.savedOnly && !Object.keys(CDUX.favs).length) uxToast("Nothing saved yet — tap Save on any card"); });
+  if (so) so.addEventListener("click", function(){ CDUX.savedOnly=!CDUX.savedOnly; this.setAttribute("aria-pressed", CDUX.savedOnly?"true":"false"); renderGrid(); if(CDUX.savedOnly && !Object.keys(CDUX.favs).length) uxToast("Nothing saved yet"); });
   var ea = document.getElementById("exportAllBtn");
   if (ea) ea.addEventListener("click", function(){
     var ids = CDUX.selected.length ? CDUX.selected.slice() : PKGS.map(function(p){return p.id;});
     exportJSON(ids, CDUX.selected.length ? "circuitdepot-selection.json" : "circuitdepot-all-packages.json");
   });
-  var ec=document.getElementById("exchangeCopyBtn"); if(ec) ec.addEventListener("click", function(){ uxCopy(collectionCode(), "Exchange code copied"); });
+  var ec=document.getElementById("exchangeCopyBtn"); if(ec) ec.addEventListener("click", function(){ uxCopy(collectionCode(), "Copied ✓"); });
   var el2=document.getElementById("exchangeLoadBtn"); if(el2) el2.addEventListener("click", function(){ loadExchange(document.getElementById("exchangeInput").value); });
   /* tray */
   var tc=document.getElementById("trayClearBtn"); if(tc) tc.addEventListener("click", function(){ CDUX.selected=[]; refreshTray(); renderGrid(); });
-  var tcc=document.getElementById("trayCopyCodeBtn"); if(tcc) tcc.addEventListener("click", function(){ uxCopy(collectionCode(), "Exchange code copied"); });
+  var tcc=document.getElementById("trayCopyCodeBtn"); if(tcc) tcc.addEventListener("click", function(){ uxCopy(collectionCode(), "Copied ✓"); });
   var te=document.getElementById("trayExportBtn"); if(te) te.addEventListener("click", function(){ exportJSON(CDUX.selected.slice(), "circuitdepot-selection.json"); });
   var tcmp=document.getElementById("trayCompareBtn"); if(tcmp) tcmp.addEventListener("click", function(){
-    if (CDUX.selected.length<2){ uxToast("Select at least 2 packages to compare"); return; }
+    if (CDUX.selected.length<2){ uxToast("Select 2+ to compare"); return; }
     var tools=document.getElementById("tools"); if(tools){ var d=tools; while(d){ if(d.tagName==="DETAILS") d.open=true; d=d.parentElement; } }
     var a=document.getElementById("diffA"), b=document.getElementById("diffB");
     if(a&&b){ a.value=CDUX.selected[0]; b.value=CDUX.selected[1]; if(window.scrollToTarget) scrollToTarget(tools); setTimeout(function(){ var r=document.getElementById("diffRun"); if(r) r.click(); },450); }
-    if (CDUX.selected.length>2) uxToast("Comparing the first two — the full set is in your export / exchange code");
+    if (CDUX.selected.length>2) uxToast("Comparing first 2");
   });
   /* keyboard: / focuses search, Esc clears it */
   document.addEventListener("keydown", function(e){
