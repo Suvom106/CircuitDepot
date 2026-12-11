@@ -1,0 +1,73 @@
+{
+  "schemaVersion": "1.0",
+  "id": "counter-4bit",
+  "name": "counter-4bit",
+  "version": "1.0.0",
+  "title": {
+    "en": "4-bit counter",
+    "zh": "4 位计数器"
+  },
+  "description": {
+    "en": "Counts beats while en is 1, wrapping 15 → 0. Four latches hold the count; the outputs show the current value. The stateful seed: it cannot be eval'd in one call — it advances with step, one beat at a time, the same shape as an SLA or cooldown counter.",
+    "zh": "当 en 为 1 时逐节拍计数，15 后回绕到 0。四个锁存器保存计数，输出显示当前值。这是时序种子包：无法用一次 eval 求值——它用 step 逐节拍推进，与 SLA 或冷却计数器是同一种形状。"
+  },
+  "category": "stateful",
+  "tags": [
+    "counter",
+    "latch",
+    "stateful",
+    "beat",
+    "sla"
+  ],
+  "author": "CircuitDepot seeds",
+  "license": "CC0-1.0",
+  "referenceOnly": false,
+  "provenance": "CircuitDepot seed set; state semantics per TAP-02, teaching shape follows Sillu lesson 14 (counter), with attribution.",
+  "chains": [
+    "bsc",
+    "xlayer"
+  ],
+  "interface": {
+    "inputs": [
+      {
+        "name": "en",
+        "en": "Count enable: 1 = advance this beat",
+        "zh": "计数使能：1 = 本节拍前进"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "q0",
+        "en": "Bit 0 of the current count",
+        "zh": "当前计数的第 0 位"
+      },
+      {
+        "name": "q1",
+        "en": "Bit 1 of the current count",
+        "zh": "当前计数的第 1 位"
+      },
+      {
+        "name": "q2",
+        "en": "Bit 2 of the current count",
+        "zh": "当前计数的第 2 位"
+      },
+      {
+        "name": "q3",
+        "en": "Bit 3 of the current count",
+        "zh": "当前计数的第 3 位"
+      }
+    ],
+    "stateBits": 4
+  },
+  "gates": 16,
+  "latch": 4,
+  "dependencies": [],
+  "verification": {
+    "level": 2,
+    "evidence": {
+      "en": "Bounded-beat exhaustive: the step function was checked over all 16 states × both en values on 2026-12-10, including the 15 → 0 wrap. Gate count (16 NAND incrementer + 4 LATCH) is the standard construction estimate; behaviour, not the count, is what the L2 check proves. Try it in the simulator on this page.",
+      "zh": "有界节拍穷举：2026-12-10 已检查全部 16 种状态 × 两种 en 值，包括 15 → 0 回绕。门数（16 个 NAND 增量器 + 4 个锁存器）为标准构造估算；L2 检查证明的是行为而非门数。可在本页模拟器中试用。"
+    },
+    "live": null
+  }
+}

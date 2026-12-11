@@ -1,0 +1,102 @@
+{
+  "schemaVersion": "1.0",
+  "id": "xbot-majority-ref",
+  "name": "xbot-majority-ref",
+  "version": "0.0.0-ref",
+  "title": {
+    "en": "XBOT 2-of-3 consensus",
+    "zh": "XBOT 3 选 2 共识"
+  },
+  "description": {
+    "en": "Circuit 3 on the XBOT processor, X Layer: a 3-input, 2-of-3 majority over Risk, Liquidity and Market signals — an agent only acts when two of the three agree. An identical copy sits at circuit 4. Live-verified by this registry (see the evidence panel); for a version you can check line by line, our majority-2of3 seed implements the same function.",
+    "zh": "XBOT 处理器上的电路 3，位于 X Layer：对风险、流动性与市场三个信号做 3 输入、3 选 2 多数表决——三者中两者同意时智能体才行动。电路 4 处有一份完全相同的副本。本注册库已实时验证（见证据面板）；如需可逐行核查的版本，我们的 majority-2of3 种子包实现了同一函数。"
+  },
+  "category": "agent-policy",
+  "tags": [
+    "majority",
+    "consensus",
+    "2-of-3",
+    "xbot"
+  ],
+  "author": "XBOT",
+  "license": "Reference listing (see source)",
+  "referenceOnly": true,
+  "sourceUrl": "https://xbotprocessor.com",
+  "provenance": "XBOT, xbotprocessor.com. Reference-only listing: credit and source stay with XBOT.",
+  "chains": [
+    "xlayer"
+  ],
+  "interface": {
+    "inputs": [
+      {
+        "name": "risk",
+        "en": "Risk signal",
+        "zh": "风险信号"
+      },
+      {
+        "name": "liquidity",
+        "en": "Liquidity signal",
+        "zh": "流动性信号"
+      },
+      {
+        "name": "market",
+        "en": "Market signal",
+        "zh": "市场信号"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "pass",
+        "en": "1 when at least two signals are 1",
+        "zh": "至少两个信号为 1 时为 1"
+      }
+    ],
+    "stateBits": 0
+  },
+  "gates": 8,
+  "latch": 0,
+  "dependencies": [],
+  "verification": {
+    "level": 4,
+    "evidence": {
+      "en": "L4 (exhaustive): live circuitInfo, netlist hash and all 8 input combinations checked on X Layer at block 78,138,254 — see the live evidence panel below. Design and credit stay with XBOT; this registry claims only the verification.",
+      "zh": "L4（穷举）：已在区块 78,138,254 实时核查 X Layer 上的 circuitInfo、网表哈希与全部 8 种输入组合——见下方实时证据面板。设计与署名属于 XBOT；本注册库只主张这次验证。"
+    },
+    "live": {
+      "block": 78138254,
+      "info": "circuits 3 and 4: nIn 3 · nOut 1 · nState 0 · gateCount 8 · processor nextId 5",
+      "samples": [
+        [
+          "0 0 0",
+          "0"
+        ],
+        [
+          "0 1 1",
+          "1"
+        ],
+        [
+          "1 0 1",
+          "1"
+        ],
+        [
+          "1 1 0",
+          "1"
+        ],
+        [
+          "1 1 1",
+          "1"
+        ]
+      ],
+      "hashes": [
+        [
+          "netlist SHA-256 (circuits 3 & 4, identical)",
+          "2c817c24…fd67"
+        ]
+      ],
+      "note": {
+        "en": "Live-read by this registry on 2026-12-10 via eth_call at the pinned block: the processor's nextId is 5, and circuits 3 and 4 are both live — each 3 in / 1 out / 8 gates, with identical netlist hashes. Every one of the 8 input combinations was checked against the on-chain netlist and follows the majority function exactly. (An earlier version of this page showed a “3.2.268” label taken from the XBOT site; that is not an on-chain circuit id — the verified ids are 3 and 4.)",
+        "zh": "本注册库于 2026-12-10 通过 eth_call 在固定区块实时读取：该处理器的 nextId 为 5，电路 3 与电路 4 均真实存在——每个都是 3 输入 / 1 输出 / 8 个门，网表哈希完全相同。全部 8 种输入组合都已与链上网表核对，严格遵循多数函数。（本页早期版本曾显示取自 XBOT 网站的“3.2.268”标签；那不是链上电路 ID——已核实的 ID 是 3 和 4。）"
+      }
+    }
+  }
+}

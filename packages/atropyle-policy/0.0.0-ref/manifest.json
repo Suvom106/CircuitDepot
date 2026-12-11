@@ -1,0 +1,200 @@
+{
+  "schemaVersion": "1.0",
+  "id": "atropyle-policy",
+  "name": "atropyle-policy",
+  "version": "0.0.0-ref",
+  "title": {
+    "en": "Atropyle policy circuit",
+    "zh": "Atropyle 策略电路"
+  },
+  "description": {
+    "en": "A TapeOut policy circuit live on X Layer, published as the npm package @atropyle/circuits. Its policy circuit (circuit 3, 23 inputs) is built from reusable sub-circuits: KofN5, a k-of-n threshold (circuit 1), and Ge4, a ≥ 4 check (circuit 2). Live-verified by this registry: the on-chain gate count is 199 — the reported 196 NAND plus 3 latches of state — and every netlist hash matches the hash pinned in the Atropyle SDK.",
+    "zh": "一个已在 X Layer 上线的 TapeOut 策略电路，以 npm 包 @atropyle/circuits 发布。其策略电路（电路 3，23 个输入）由可复用的子电路构成：KofN5（n 中取 k 阈值，电路 1）与 Ge4（≥ 4 检查，电路 2）。本注册库已实时核实：链上门数为 199——即报告的 196 个 NAND 门加 3 个状态锁存器——且每个网表哈希都与 Atropyle SDK 中固定的哈希一致。"
+  },
+  "category": "agent-policy",
+  "tags": [
+    "policy",
+    "k-of-n",
+    "threshold",
+    "guard",
+    "npm"
+  ],
+  "author": "Atropyle",
+  "license": "Reference listing (license check required)",
+  "referenceOnly": true,
+  "sourceUrl": "https://www.npmjs.com/package/@atropyle/circuits",
+  "provenance": "Atropyle, npm @atropyle/circuits + @atropyle/sdk 0.2.0 (deployment and pinned hashes from the SDK). Reference-only listing: credit and design stay with Atropyle; check the package license before reusing the netlist.",
+  "chains": [
+    "xlayer"
+  ],
+  "interface": {
+    "inputs": [
+      {
+        "name": "in0",
+        "en": "Policy input bit 0 (layout in the source package)",
+        "zh": "策略输入位 0（布局见源包）"
+      },
+      {
+        "name": "in1",
+        "en": "Policy input bit 1 (layout in the source package)",
+        "zh": "策略输入位 1（布局见源包）"
+      },
+      {
+        "name": "in2",
+        "en": "Policy input bit 2 (layout in the source package)",
+        "zh": "策略输入位 2（布局见源包）"
+      },
+      {
+        "name": "in3",
+        "en": "Policy input bit 3 (layout in the source package)",
+        "zh": "策略输入位 3（布局见源包）"
+      },
+      {
+        "name": "in4",
+        "en": "Policy input bit 4 (layout in the source package)",
+        "zh": "策略输入位 4（布局见源包）"
+      },
+      {
+        "name": "in5",
+        "en": "Policy input bit 5 (layout in the source package)",
+        "zh": "策略输入位 5（布局见源包）"
+      },
+      {
+        "name": "in6",
+        "en": "Policy input bit 6 (layout in the source package)",
+        "zh": "策略输入位 6（布局见源包）"
+      },
+      {
+        "name": "in7",
+        "en": "Policy input bit 7 (layout in the source package)",
+        "zh": "策略输入位 7（布局见源包）"
+      },
+      {
+        "name": "in8",
+        "en": "Policy input bit 8 (layout in the source package)",
+        "zh": "策略输入位 8（布局见源包）"
+      },
+      {
+        "name": "in9",
+        "en": "Policy input bit 9 (layout in the source package)",
+        "zh": "策略输入位 9（布局见源包）"
+      },
+      {
+        "name": "in10",
+        "en": "Policy input bit 10 (layout in the source package)",
+        "zh": "策略输入位 10（布局见源包）"
+      },
+      {
+        "name": "in11",
+        "en": "Policy input bit 11 (layout in the source package)",
+        "zh": "策略输入位 11（布局见源包）"
+      },
+      {
+        "name": "in12",
+        "en": "Policy input bit 12 (layout in the source package)",
+        "zh": "策略输入位 12（布局见源包）"
+      },
+      {
+        "name": "in13",
+        "en": "Policy input bit 13 (layout in the source package)",
+        "zh": "策略输入位 13（布局见源包）"
+      },
+      {
+        "name": "in14",
+        "en": "Policy input bit 14 (layout in the source package)",
+        "zh": "策略输入位 14（布局见源包）"
+      },
+      {
+        "name": "in15",
+        "en": "Policy input bit 15 (layout in the source package)",
+        "zh": "策略输入位 15（布局见源包）"
+      },
+      {
+        "name": "in16",
+        "en": "Policy input bit 16 (layout in the source package)",
+        "zh": "策略输入位 16（布局见源包）"
+      },
+      {
+        "name": "in17",
+        "en": "Policy input bit 17 (layout in the source package)",
+        "zh": "策略输入位 17（布局见源包）"
+      },
+      {
+        "name": "in18",
+        "en": "Policy input bit 18 (layout in the source package)",
+        "zh": "策略输入位 18（布局见源包）"
+      },
+      {
+        "name": "in19",
+        "en": "Policy input bit 19 (layout in the source package)",
+        "zh": "策略输入位 19（布局见源包）"
+      },
+      {
+        "name": "in20",
+        "en": "Policy input bit 20 (layout in the source package)",
+        "zh": "策略输入位 20（布局见源包）"
+      },
+      {
+        "name": "in21",
+        "en": "Policy input bit 21 (layout in the source package)",
+        "zh": "策略输入位 21（布局见源包）"
+      },
+      {
+        "name": "in22",
+        "en": "Policy input bit 22 (layout in the source package)",
+        "zh": "策略输入位 22（布局见源包）"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "out0",
+        "en": "Policy output bit 0",
+        "zh": "策略输出位 0"
+      },
+      {
+        "name": "out1",
+        "en": "Policy output bit 1",
+        "zh": "策略输出位 1"
+      },
+      {
+        "name": "out2",
+        "en": "Policy output bit 2",
+        "zh": "策略输出位 2"
+      }
+    ],
+    "stateBits": 3
+  },
+  "gates": 196,
+  "latch": 3,
+  "dependencies": [],
+  "verification": {
+    "level": 4,
+    "evidence": {
+      "en": "L4: live circuitInfo, netlist hashes and eval read on X Layer at block 78,138,611 — see the live evidence panel below. The gate count matches the published 196-NAND claim once the 3 state latches are counted (199 total). The policy circuit is stateful, so it advances with step rather than a single eval; its combinational sub-circuits were evaluated directly.",
+      "zh": "L4：已在区块 78,138,611 实时读取 X Layer 上的 circuitInfo、网表哈希与 eval——见下方实时证据面板。把 3 个状态锁存器算入后，门数与公布的 196 个 NAND 主张一致（总计 199）。策略电路是时序电路，通过 step 而非单次 eval 推进；其组合子电路已直接求值。"
+    },
+    "live": {
+      "block": 78138611,
+      "info": "circuit 3 (policy): nIn 23 · nOut 3 · nState 3 · gateCount 199 (196 NAND + 3 LATCH) · circuit 1 KofN5: 8/1/0/41 · circuit 2 Ge4: 8/1/0/25",
+      "samples": [
+        [
+          "KofN5 (c1) · input 0x00",
+          "eval succeeds"
+        ],
+        [
+          "Ge4 (c2) · input 0x00",
+          "eval succeeds"
+        ],
+        [
+          "Policy (c3)",
+          "stateful — advances with step, not a single eval"
+        ]
+      ],
+      "hashes": [],
+      "note": {
+        "en": "Live-read by this registry on 2026-12-10 via eth_call at the pinned block, against the deployment published in @atropyle/circuits + @atropyle/sdk 0.2.0. The netlist keccak256 of all three circuits matches the SDK-pinned hashes exactly — policy (circuit 3) 0x70167214…3864, KofN5 (circuit 1) 0x43f4044e…a661, Ge4 (circuit 2) 0x19adccef…5f23a32. eval on input 0x00 succeeds for both combinational sub-circuits; the policy circuit itself is stateful, so it is exercised through step. Atropyle also reports an exhaustive proof over 2^26 inputs and mutation testing with 784 mutations — those are Atropyle’s own results, credited, not re-run here.",
+        "zh": "本注册库于 2026-12-10 通过 eth_call 在固定区块实时读取，对照 @atropyle/circuits + @atropyle/sdk 0.2.0 公布的部署。三个电路的网表 keccak256 与 SDK 中固定的哈希完全一致——策略（电路 3）0x70167214…3864、KofN5（电路 1）0x43f4044e…a661、Ge4（电路 2）0x19adccef…5f23a32。输入 0x00 时两个组合子电路的 eval 均成功；策略电路本身是时序电路，通过 step 推进。Atropyle 另报告了对 2^26 种输入的穷举证明与 784 个变异的变异测试——那是 Atropyle 自己的结果，署名转述，此处未重跑。"
+      }
+    }
+  }
+}

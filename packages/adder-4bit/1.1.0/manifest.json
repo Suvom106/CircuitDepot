@@ -1,0 +1,125 @@
+{
+  "schemaVersion": "1.0",
+  "id": "adder-4bit",
+  "name": "adder-4bit",
+  "version": "1.1.0",
+  "title": {
+    "en": "4-bit adder",
+    "zh": "4 位加法器"
+  },
+  "description": {
+    "en": "Adds two 4-bit numbers plus a carry-in. The composition showcase: four full adders chained carry-to-carry, published two ways — flattened into 36 NAND, or as four REF records that reuse the full-adder package. The diff tool below proves both shapes behave identically.",
+    "zh": "将两个 4 位数与一个进位输入相加。组合的展示案例：四个全加器进位串联，两种发布方式——展平为 36 个 NAND 门，或写成四条复用全加器包的 REF 记录。下方差异工具可证明两种形状行为完全一致。"
+  },
+  "category": "arithmetic",
+  "tags": [
+    "adder",
+    "4-bit",
+    "ripple",
+    "ref",
+    "composition"
+  ],
+  "author": "CircuitDepot seeds",
+  "license": "CC0-1.0",
+  "referenceOnly": false,
+  "provenance": "CircuitDepot seed set; composition pattern follows the Sillu ladder (adder → ALU → computer), with attribution.",
+  "chains": [
+    "bsc",
+    "xlayer"
+  ],
+  "interface": {
+    "inputs": [
+      {
+        "name": "a0",
+        "en": "Bit 0 of a",
+        "zh": "a 的第 0 位"
+      },
+      {
+        "name": "a1",
+        "en": "Bit 1 of a",
+        "zh": "a 的第 1 位"
+      },
+      {
+        "name": "a2",
+        "en": "Bit 2 of a",
+        "zh": "a 的第 2 位"
+      },
+      {
+        "name": "a3",
+        "en": "Bit 3 of a",
+        "zh": "a 的第 3 位"
+      },
+      {
+        "name": "b0",
+        "en": "Bit 0 of b",
+        "zh": "b 的第 0 位"
+      },
+      {
+        "name": "b1",
+        "en": "Bit 1 of b",
+        "zh": "b 的第 1 位"
+      },
+      {
+        "name": "b2",
+        "en": "Bit 2 of b",
+        "zh": "b 的第 2 位"
+      },
+      {
+        "name": "b3",
+        "en": "Bit 3 of b",
+        "zh": "b 的第 3 位"
+      },
+      {
+        "name": "cin",
+        "en": "Carry in",
+        "zh": "进位输入"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "s0",
+        "en": "Bit 0 of the sum",
+        "zh": "和的第 0 位"
+      },
+      {
+        "name": "s1",
+        "en": "Bit 1 of the sum",
+        "zh": "和的第 1 位"
+      },
+      {
+        "name": "s2",
+        "en": "Bit 2 of the sum",
+        "zh": "和的第 2 位"
+      },
+      {
+        "name": "s3",
+        "en": "Bit 3 of the sum",
+        "zh": "和的第 3 位"
+      },
+      {
+        "name": "cout",
+        "en": "Carry out",
+        "zh": "进位输出"
+      }
+    ],
+    "stateBits": 0
+  },
+  "gates": 36,
+  "latch": 0,
+  "dependencies": [
+    {
+      "name": "full-adder",
+      "version": "1.0.0",
+      "count": 4,
+      "sha256": "045d42901668849d8cc7938fc6dd615d02e0ab89c3491f9c5e3a3aca00cb0f4b"
+    }
+  ],
+  "verification": {
+    "level": 2,
+    "evidence": {
+      "en": "Exhaustive: all 512 input combinations checked against integer addition on 2026-12-10 (browser/reference evaluator). The two published forms are behaviour-identical; the REF form’s on-chain gate accounting follows TAP-02.",
+      "zh": "穷举验证：2026-12-10 已将全部 512 种输入组合与整数加法核对（浏览器/参考求值器）。两种发布形式行为一致；REF 形式的链上门数核算遵循 TAP-02。"
+    },
+    "live": null
+  }
+}

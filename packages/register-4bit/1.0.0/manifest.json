@@ -1,0 +1,93 @@
+{
+  "schemaVersion": "1.0",
+  "id": "register-4bit",
+  "name": "register-4bit",
+  "version": "1.0.0",
+  "title": {
+    "en": "4-bit register",
+    "zh": "4 位寄存器"
+  },
+  "description": {
+    "en": "Stores a 4-bit value. On a beat with load = 1 the register captures d; with load = 0 it holds. Each bit is one 2-to-1 mux feeding one latch — the memory primitive the Sillu ladder builds decoders, RAM and the Sillu-4 computer from.",
+    "zh": "存储一个 4 位值。load = 1 的节拍捕获 d；load = 0 时保持。每一位是一个二选一多路复用器驱动一个锁存器——这正是 Sillu 阶梯用来构建解码器、RAM 与 Sillu-4 计算机的存储原语。"
+  },
+  "category": "stateful",
+  "tags": [
+    "register",
+    "latch",
+    "memory",
+    "load",
+    "stateful"
+  ],
+  "author": "CircuitDepot seeds",
+  "license": "CC0-1.0",
+  "referenceOnly": false,
+  "provenance": "CircuitDepot seed set; teaching shape follows Sillu lesson 13 (register), with attribution.",
+  "chains": [
+    "bsc",
+    "xlayer"
+  ],
+  "interface": {
+    "inputs": [
+      {
+        "name": "d0",
+        "en": "Bit 0 of the value to store",
+        "zh": "待存数值的第 0 位"
+      },
+      {
+        "name": "d1",
+        "en": "Bit 1 of the value to store",
+        "zh": "待存数值的第 1 位"
+      },
+      {
+        "name": "d2",
+        "en": "Bit 2 of the value to store",
+        "zh": "待存数值的第 2 位"
+      },
+      {
+        "name": "d3",
+        "en": "Bit 3 of the value to store",
+        "zh": "待存数值的第 3 位"
+      },
+      {
+        "name": "load",
+        "en": "Load: 1 = capture d this beat",
+        "zh": "加载：1 = 本节拍捕获 d"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "q0",
+        "en": "Bit 0 of the stored value",
+        "zh": "已存数值的第 0 位"
+      },
+      {
+        "name": "q1",
+        "en": "Bit 1 of the stored value",
+        "zh": "已存数值的第 1 位"
+      },
+      {
+        "name": "q2",
+        "en": "Bit 2 of the stored value",
+        "zh": "已存数值的第 2 位"
+      },
+      {
+        "name": "q3",
+        "en": "Bit 3 of the stored value",
+        "zh": "已存数值的第 3 位"
+      }
+    ],
+    "stateBits": 4
+  },
+  "gates": 16,
+  "latch": 4,
+  "dependencies": [],
+  "verification": {
+    "level": 2,
+    "evidence": {
+      "en": "Bounded-beat exhaustive: the step function was checked over all 16 stored values × all 32 input combinations on 2026-12-10. Gate count is the standard mux-per-bit construction (4 × mux-2to1) plus 4 LATCH.",
+      "zh": "有界节拍穷举：2026-12-10 已检查全部 16 种存储值 × 全部 32 种输入组合。门数为每位一个多路复用器的标准构造（4 × 二选一）加 4 个锁存器。"
+    },
+    "live": null
+  }
+}

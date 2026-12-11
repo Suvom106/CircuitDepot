@@ -1,0 +1,108 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CircuitDepot manifest",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "id",
+    "name",
+    "version",
+    "title",
+    "description",
+    "category",
+    "author",
+    "license",
+    "interface",
+    "gates",
+    "verification"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "1.0"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "name": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+(-ref)?$"
+    },
+    "title": {
+      "type": "object",
+      "required": [
+        "en",
+        "zh"
+      ]
+    },
+    "description": {
+      "type": "object",
+      "required": [
+        "en",
+        "zh"
+      ]
+    },
+    "category": {
+      "type": "string"
+    },
+    "author": {
+      "type": "string",
+      "minLength": 1
+    },
+    "license": {
+      "type": "string",
+      "minLength": 1
+    },
+    "referenceOnly": {
+      "type": "boolean"
+    },
+    "chains": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "bsc",
+          "xlayer"
+        ]
+      }
+    },
+    "interface": {
+      "type": "object",
+      "required": [
+        "inputs",
+        "outputs"
+      ]
+    },
+    "gates": {
+      "type": [
+        "integer",
+        "string"
+      ]
+    },
+    "verification": {
+      "type": "object",
+      "required": [
+        "level"
+      ],
+      "properties": {
+        "level": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4
+        }
+      }
+    },
+    "netlist": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "dependencies": {
+      "type": "array"
+    }
+  }
+}

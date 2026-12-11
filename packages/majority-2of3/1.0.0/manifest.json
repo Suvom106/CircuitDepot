@@ -1,0 +1,72 @@
+{
+  "schemaVersion": "1.0",
+  "id": "majority-2of3",
+  "name": "majority-2of3",
+  "version": "1.0.0",
+  "title": {
+    "en": "Majority vote (2-of-3)",
+    "zh": "多数表决（3 选 2）"
+  },
+  "description": {
+    "en": "Outputs 1 when at least two of the three inputs are 1: the consensus shape an agent uses when Risk, Liquidity and Market signals must agree. Six NAND: three pairwise NANDs, combined by De Morgan. The same function XBOT runs on-chain as circuit 3 — this seed is our own verified construction of it.",
+    "zh": "三个输入中至少两个为 1 时输出 1：智能体在风险、流动性与市场信号必须一致时使用的共识形状。六个 NAND 门：三个两两 NAND，再用德摩根定律合并。XBOT 在链上以电路 3 运行同一函数——本种子包是我们自己验证过的构造。"
+  },
+  "category": "agent-policy",
+  "tags": [
+    "majority",
+    "vote",
+    "consensus",
+    "2-of-3",
+    "policy"
+  ],
+  "author": "CircuitDepot seeds",
+  "license": "CC0-1.0",
+  "referenceOnly": false,
+  "provenance": "CircuitDepot seed set. Function matches XBOT’s on-chain 2-of-3 consensus, circuit 3 (see the XBOT listing); construction and proof are ours.",
+  "chains": [
+    "bsc",
+    "xlayer"
+  ],
+  "interface": {
+    "inputs": [
+      {
+        "name": "risk",
+        "en": "First signal (e.g. risk check)",
+        "zh": "第一个信号（如风险检查）"
+      },
+      {
+        "name": "liq",
+        "en": "Second signal (e.g. liquidity check)",
+        "zh": "第二个信号（如流动性检查）"
+      },
+      {
+        "name": "mkt",
+        "en": "Third signal (e.g. market check)",
+        "zh": "第三个信号（如市场检查）"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "pass",
+        "en": "1 when at least two inputs are 1",
+        "zh": "至少两个输入为 1 时为 1"
+      }
+    ],
+    "stateBits": 0
+  },
+  "gates": 6,
+  "latch": 0,
+  "netlist": {
+    "hex": "000000020000030000000200000400000003000004000000050000060000000800000800000009000007",
+    "sha256": "17d59dbb9e226fe8def8a2a701c4c8f91dbd87c5da80b1b29cf299f119179b68"
+  },
+  "dependencies": [],
+  "verification": {
+    "level": 2,
+    "evidence": {
+      "en": "Exhaustive: all 8 input combinations checked against the majority function on 2026-12-10, simulating the exact netlist bytes above (SHA-256 pinned).",
+      "zh": "穷举验证：2026-12-10 已模拟上方确切的网表字节（SHA-256 已固定），全部 8 种输入组合均与多数函数一致。"
+    },
+    "live": null
+  }
+}

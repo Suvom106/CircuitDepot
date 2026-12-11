@@ -1,0 +1,70 @@
+{
+  "schemaVersion": "1.0",
+  "id": "half-adder",
+  "name": "half-adder",
+  "version": "1.0.0",
+  "title": {
+    "en": "Half adder",
+    "zh": "半加器"
+  },
+  "description": {
+    "en": "Adds two bits into a sum and a carry. The XOR shares its first NAND with the carry path, which is what brings it to 5 gates.",
+    "zh": "将两个位相加，得到和与进位。异或部分与进位路径共享第一个 NAND 门，因此总共只需 5 个门。"
+  },
+  "category": "arithmetic",
+  "tags": [
+    "adder",
+    "sum",
+    "carry"
+  ],
+  "author": "CircuitDepot seeds",
+  "license": "CC0-1.0",
+  "referenceOnly": false,
+  "provenance": "CircuitDepot seed set; count cross-checked with TapeSynth.",
+  "chains": [
+    "bsc",
+    "xlayer"
+  ],
+  "interface": {
+    "inputs": [
+      {
+        "name": "a",
+        "en": "Augend bit",
+        "zh": "被加数位"
+      },
+      {
+        "name": "b",
+        "en": "Addend bit",
+        "zh": "加数位"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "sum",
+        "en": "a XOR b",
+        "zh": "a 异或 b"
+      },
+      {
+        "name": "carry",
+        "en": "a AND b",
+        "zh": "a 与 b"
+      }
+    ],
+    "stateBits": 0
+  },
+  "gates": 5,
+  "latch": 0,
+  "netlist": {
+    "hex": "0000000200000300000002000004000000030000040000000500000600000004000004",
+    "sha256": "f8bc300df3fed61bd060ed99f0d4fe597bc7b0508778ddb6be52849c66c5cf76"
+  },
+  "dependencies": [],
+  "verification": {
+    "level": 2,
+    "evidence": {
+      "en": "Exhaustive: all 4 input combinations checked on 2026-12-10. Count agrees with TapeSynth (Mosfikur).",
+      "zh": "穷举验证：2026-12-10 已检查全部 4 种输入组合。门数与 TapeSynth（Mosfikur）一致。"
+    },
+    "live": null
+  }
+}

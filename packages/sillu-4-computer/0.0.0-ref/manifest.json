@@ -1,0 +1,153 @@
+{
+  "schemaVersion": "1.0",
+  "id": "sillu-4-computer",
+  "name": "sillu-4-computer",
+  "version": "0.0.0-ref",
+  "title": {
+    "en": "Sillu-4 computer",
+    "zh": "Sillu-4 计算机"
+  },
+  "description": {
+    "en": "The flagship of the Sillu teaching ladder: a working 4-bit computer — decoder, register, counter and ALU composed — at 168 gates with 9 state bits. Listed with attribution as the proof that REF composition scales: nobody flattened this by hand, it is packages all the way down.",
+    "zh": "Sillu 教学阶梯的旗舰：一台能工作的 4 位计算机——解码器、寄存器、计数器与 ALU 组合而成——168 个门、9 个状态位。署名上架，作为 REF 组合可扩展的证明：没有人手工展平它，它一路都是包的组合。"
+  },
+  "category": "stateful",
+  "tags": [
+    "computer",
+    "alu",
+    "sillu",
+    "flagship",
+    "composition"
+  ],
+  "author": "Sillu",
+  "license": "Reference listing (see source)",
+  "referenceOnly": true,
+  "sourceUrl": "https://sillu.dev",
+  "provenance": "Sillu, sillu.dev (processor #417). Reference-only listing: credit and source stay with Sillu.",
+  "chains": [
+    "xlayer"
+  ],
+  "interface": {
+    "inputs": [
+      {
+        "name": "in0",
+        "en": "Input bit 0 (see Sillu docs for the instruction layout)",
+        "zh": "输入位 0（指令布局见 Sillu 文档）"
+      },
+      {
+        "name": "in1",
+        "en": "Input bit 1 (see Sillu docs for the instruction layout)",
+        "zh": "输入位 1（指令布局见 Sillu 文档）"
+      },
+      {
+        "name": "in2",
+        "en": "Input bit 2 (see Sillu docs for the instruction layout)",
+        "zh": "输入位 2（指令布局见 Sillu 文档）"
+      },
+      {
+        "name": "in3",
+        "en": "Input bit 3 (see Sillu docs for the instruction layout)",
+        "zh": "输入位 3（指令布局见 Sillu 文档）"
+      },
+      {
+        "name": "in4",
+        "en": "Input bit 4 (see Sillu docs for the instruction layout)",
+        "zh": "输入位 4（指令布局见 Sillu 文档）"
+      },
+      {
+        "name": "in5",
+        "en": "Input bit 5 (see Sillu docs for the instruction layout)",
+        "zh": "输入位 5（指令布局见 Sillu 文档）"
+      },
+      {
+        "name": "in6",
+        "en": "Input bit 6 (see Sillu docs for the instruction layout)",
+        "zh": "输入位 6（指令布局见 Sillu 文档）"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "out0",
+        "en": "Output bit 0",
+        "zh": "输出位 0"
+      },
+      {
+        "name": "out1",
+        "en": "Output bit 1",
+        "zh": "输出位 1"
+      },
+      {
+        "name": "out2",
+        "en": "Output bit 2",
+        "zh": "输出位 2"
+      },
+      {
+        "name": "out3",
+        "en": "Output bit 3",
+        "zh": "输出位 3"
+      },
+      {
+        "name": "out4",
+        "en": "Output bit 4",
+        "zh": "输出位 4"
+      },
+      {
+        "name": "out5",
+        "en": "Output bit 5",
+        "zh": "输出位 5"
+      },
+      {
+        "name": "out6",
+        "en": "Output bit 6",
+        "zh": "输出位 6"
+      },
+      {
+        "name": "out7",
+        "en": "Output bit 7",
+        "zh": "输出位 7"
+      },
+      {
+        "name": "out8",
+        "en": "Output bit 8",
+        "zh": "输出位 8"
+      }
+    ],
+    "stateBits": 9
+  },
+  "gates": 168,
+  "latch": 9,
+  "dependencies": [
+    {
+      "name": "Sillu ALU + register ladder",
+      "version": "on-chain",
+      "count": 1,
+      "sha256": ""
+    }
+  ],
+  "verification": {
+    "level": 3,
+    "evidence": {
+      "en": "L3: live circuitInfo read on X Layer at block 78,100,744 matches the documented 7 inputs / 9 outputs / 9 state bits / 168 gates. Design and documentation are Sillu’s; this registry claims only the read.",
+      "zh": "L3：已在区块 78,100,744 实时读取 X Layer 上的 circuitInfo，与文档的 7 输入 / 9 输出 / 9 状态位 / 168 门一致。设计与文档属于 Sillu；本注册库只主张这次读取。"
+    },
+    "live": {
+      "block": 78100744,
+      "info": "circuit 19: nIn 7 · nOut 9 · nState 9 · gateCount 168 · processor #417 on X Layer, nextId 21",
+      "samples": [
+        [
+          "chip 1 circuitInfo",
+          "1 in / 1 out / 0 state / 1 gate (NOT)"
+        ],
+        [
+          "chip 4 circuitInfo",
+          "1 in / 1 out / 0 state / 1 gate (NOT)"
+        ]
+      ],
+      "hashes": [],
+      "note": {
+        "en": "Live-read by this registry on 2026-12-10 via eth_call at the pinned block: circuitInfo for chip 19 matches the Sillu documentation exactly (7 / 9 / 9 / 168). Stateful, so there is no single-call eval to sample — L3, not L4, until step sequences are sampled against the LessonBook tables.",
+        "zh": "本注册库于 2026-12-10 通过 eth_call 在固定区块实时读取：芯片 19 的 circuitInfo 与 Sillu 文档完全一致（7 / 9 / 9 / 168）。它是时序电路，没有单次调用的 eval 可抽样——在按 LessonBook 表格抽样 step 序列之前为 L3 而非 L4。"
+      }
+    }
+  }
+}

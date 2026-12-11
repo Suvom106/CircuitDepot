@@ -1,0 +1,64 @@
+{
+  "schemaVersion": "1.0",
+  "id": "or-gate",
+  "name": "or-gate",
+  "version": "1.0.0",
+  "title": {
+    "en": "OR gate",
+    "zh": "或门"
+  },
+  "description": {
+    "en": "Outputs 1 when at least one input is 1. Both inputs inverted, then a NAND (De Morgan).",
+    "zh": "至少一个输入为 1 时输出 1。两个输入先取反，再过 NAND 门（德摩根定律）。"
+  },
+  "category": "logic",
+  "tags": [
+    "or",
+    "nand"
+  ],
+  "author": "CircuitDepot seeds",
+  "license": "CC0-1.0",
+  "referenceOnly": false,
+  "provenance": "CircuitDepot seed set; standard NAND construction.",
+  "chains": [
+    "bsc",
+    "xlayer"
+  ],
+  "interface": {
+    "inputs": [
+      {
+        "name": "a",
+        "en": "First input",
+        "zh": "第一个输入"
+      },
+      {
+        "name": "b",
+        "en": "Second input",
+        "zh": "第二个输入"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "y",
+        "en": "a OR b",
+        "zh": "a 或 b"
+      }
+    ],
+    "stateBits": 0
+  },
+  "gates": 3,
+  "latch": 0,
+  "netlist": {
+    "hex": "000000020000020000000300000300000004000005",
+    "sha256": "c00877afad7993b26b4c5959464163069b67b37f65cd53652f52969fb13fc1d0"
+  },
+  "dependencies": [],
+  "verification": {
+    "level": 2,
+    "evidence": {
+      "en": "Exhaustive: all 4 input combinations checked on 2026-12-10.",
+      "zh": "穷举验证：2026-12-10 已检查全部 4 种输入组合。"
+    },
+    "live": null
+  }
+}

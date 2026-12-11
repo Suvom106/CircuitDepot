@@ -1,0 +1,227 @@
+{
+  "schemaVersion": "1.0",
+  "count": 17,
+  "packages": [
+    {
+      "id": "adder-4bit",
+      "version": "1.1.0",
+      "title": {
+        "en": "4-bit adder",
+        "zh": "4 位加法器"
+      },
+      "category": "arithmetic",
+      "level": 2,
+      "license": "CC0-1.0",
+      "referenceOnly": false,
+      "path": "packages/adder-4bit/1.1.0/manifest.json"
+    },
+    {
+      "id": "and-gate",
+      "version": "1.0.0",
+      "title": {
+        "en": "AND gate",
+        "zh": "与门"
+      },
+      "category": "logic",
+      "level": 2,
+      "license": "CC0-1.0",
+      "referenceOnly": false,
+      "path": "packages/and-gate/1.0.0/manifest.json"
+    },
+    {
+      "id": "atropyle-policy",
+      "version": "0.0.0-ref",
+      "title": {
+        "en": "Atropyle policy circuit",
+        "zh": "Atropyle 策略电路"
+      },
+      "category": "agent-policy",
+      "level": 4,
+      "license": "Reference listing (license check required)",
+      "referenceOnly": true,
+      "path": "packages/atropyle-policy/0.0.0-ref/manifest.json"
+    },
+    {
+      "id": "counter-4bit",
+      "version": "1.0.0",
+      "title": {
+        "en": "4-bit counter",
+        "zh": "4 位计数器"
+      },
+      "category": "stateful",
+      "level": 2,
+      "license": "CC0-1.0",
+      "referenceOnly": false,
+      "path": "packages/counter-4bit/1.0.0/manifest.json"
+    },
+    {
+      "id": "full-adder",
+      "version": "1.0.0",
+      "title": {
+        "en": "Full adder",
+        "zh": "全加器"
+      },
+      "category": "arithmetic",
+      "level": 2,
+      "license": "CC0-1.0",
+      "referenceOnly": false,
+      "path": "packages/full-adder/1.0.0/manifest.json"
+    },
+    {
+      "id": "half-adder",
+      "version": "1.0.0",
+      "title": {
+        "en": "Half adder",
+        "zh": "半加器"
+      },
+      "category": "arithmetic",
+      "level": 2,
+      "license": "CC0-1.0",
+      "referenceOnly": false,
+      "path": "packages/half-adder/1.0.0/manifest.json"
+    },
+    {
+      "id": "kavren-scorer",
+      "version": "0.0.0-ref",
+      "title": {
+        "en": "Kavren weighted scorer (template)",
+        "zh": "Kavren 加权评分器（模板）"
+      },
+      "category": "scorer",
+      "level": 4,
+      "license": "Reference listing (see source)",
+      "referenceOnly": true,
+      "path": "packages/kavren-scorer/0.0.0-ref/manifest.json"
+    },
+    {
+      "id": "majority-2of3",
+      "version": "1.0.0",
+      "title": {
+        "en": "Majority vote (2-of-3)",
+        "zh": "多数表决（3 选 2）"
+      },
+      "category": "agent-policy",
+      "level": 2,
+      "license": "CC0-1.0",
+      "referenceOnly": false,
+      "path": "packages/majority-2of3/1.0.0/manifest.json"
+    },
+    {
+      "id": "mux-2to1",
+      "version": "1.0.0",
+      "title": {
+        "en": "2-to-1 multiplexer",
+        "zh": "二选一多路复用器"
+      },
+      "category": "logic",
+      "level": 2,
+      "license": "CC0-1.0",
+      "referenceOnly": false,
+      "path": "packages/mux-2to1/1.0.0/manifest.json"
+    },
+    {
+      "id": "not-gate",
+      "version": "1.0.0",
+      "title": {
+        "en": "NOT gate",
+        "zh": "非门"
+      },
+      "category": "logic",
+      "level": 2,
+      "license": "CC0-1.0",
+      "referenceOnly": false,
+      "path": "packages/not-gate/1.0.0/manifest.json"
+    },
+    {
+      "id": "or-gate",
+      "version": "1.0.0",
+      "title": {
+        "en": "OR gate",
+        "zh": "或门"
+      },
+      "category": "logic",
+      "level": 2,
+      "license": "CC0-1.0",
+      "referenceOnly": false,
+      "path": "packages/or-gate/1.0.0/manifest.json"
+    },
+    {
+      "id": "popcount-8",
+      "version": "0.0.0-ref",
+      "title": {
+        "en": "popcount-8",
+        "zh": "popcount-8（位计数）"
+      },
+      "category": "arithmetic",
+      "level": 4,
+      "license": "Reference listing (see source)",
+      "referenceOnly": true,
+      "path": "packages/popcount-8/0.0.0-ref/manifest.json"
+    },
+    {
+      "id": "register-4bit",
+      "version": "1.0.0",
+      "title": {
+        "en": "4-bit register",
+        "zh": "4 位寄存器"
+      },
+      "category": "stateful",
+      "level": 2,
+      "license": "CC0-1.0",
+      "referenceOnly": false,
+      "path": "packages/register-4bit/1.0.0/manifest.json"
+    },
+    {
+      "id": "sillu-4-computer",
+      "version": "0.0.0-ref",
+      "title": {
+        "en": "Sillu-4 computer",
+        "zh": "Sillu-4 计算机"
+      },
+      "category": "stateful",
+      "level": 3,
+      "license": "Reference listing (see source)",
+      "referenceOnly": true,
+      "path": "packages/sillu-4-computer/0.0.0-ref/manifest.json"
+    },
+    {
+      "id": "viperx-comparators-16",
+      "version": "0.0.0-ref",
+      "title": {
+        "en": "ViperX 16-bit comparators",
+        "zh": "ViperX 16 位比较器"
+      },
+      "category": "agent-policy",
+      "level": 4,
+      "license": "Reference listing (see source)",
+      "referenceOnly": true,
+      "path": "packages/viperx-comparators-16/0.0.0-ref/manifest.json"
+    },
+    {
+      "id": "xbot-majority-ref",
+      "version": "0.0.0-ref",
+      "title": {
+        "en": "XBOT 2-of-3 consensus",
+        "zh": "XBOT 3 选 2 共识"
+      },
+      "category": "agent-policy",
+      "level": 4,
+      "license": "Reference listing (see source)",
+      "referenceOnly": true,
+      "path": "packages/xbot-majority-ref/0.0.0-ref/manifest.json"
+    },
+    {
+      "id": "xor-gate",
+      "version": "1.0.0",
+      "title": {
+        "en": "XOR gate",
+        "zh": "异或门"
+      },
+      "category": "logic",
+      "level": 2,
+      "license": "CC0-1.0",
+      "referenceOnly": false,
+      "path": "packages/xor-gate/1.0.0/manifest.json"
+    }
+  ]
+}

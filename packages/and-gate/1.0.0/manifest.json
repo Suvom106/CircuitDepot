@@ -1,0 +1,64 @@
+{
+  "schemaVersion": "1.0",
+  "id": "and-gate",
+  "name": "and-gate",
+  "version": "1.0.0",
+  "title": {
+    "en": "AND gate",
+    "zh": "与门"
+  },
+  "description": {
+    "en": "Outputs 1 only when both inputs are 1. A NAND followed by a NOT.",
+    "zh": "仅当两个输入都为 1 时输出 1。一个 NAND 门后接一个非门。"
+  },
+  "category": "logic",
+  "tags": [
+    "and",
+    "nand"
+  ],
+  "author": "CircuitDepot seeds",
+  "license": "CC0-1.0",
+  "referenceOnly": false,
+  "provenance": "CircuitDepot seed set; standard NAND construction.",
+  "chains": [
+    "bsc",
+    "xlayer"
+  ],
+  "interface": {
+    "inputs": [
+      {
+        "name": "a",
+        "en": "First input",
+        "zh": "第一个输入"
+      },
+      {
+        "name": "b",
+        "en": "Second input",
+        "zh": "第二个输入"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "y",
+        "en": "a AND b",
+        "zh": "a 与 b"
+      }
+    ],
+    "stateBits": 0
+  },
+  "gates": 2,
+  "latch": 0,
+  "netlist": {
+    "hex": "0000000200000300000004000004",
+    "sha256": "53c134b474d83082cb134bbe2e7e126d698a866452ca8e317ea618931debd3cf"
+  },
+  "dependencies": [],
+  "verification": {
+    "level": 2,
+    "evidence": {
+      "en": "Exhaustive: all 4 input combinations checked on 2026-12-10.",
+      "zh": "穷举验证：2026-12-10 已检查全部 4 种输入组合。"
+    },
+    "live": null
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "schemaVersion": "1.0",
+  "id": "my-circuit",
+  "name": "my-circuit",
+  "version": "1.0.0",
+  "title": {
+    "en": "My circuit",
+    "zh": "我的电路"
+  },
+  "description": {
+    "en": "What it does.",
+    "zh": "功能说明。"
+  },
+  "category": "logic",
+  "tags": [],
+  "author": "your-name",
+  "license": "MIT",
+  "chains": [
+    "bsc",
+    "xlayer"
+  ],
+  "interface": {
+    "inputs": [
+      {
+        "name": "a",
+        "en": "Input",
+        "zh": "输入"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "y",
+        "en": "Output",
+        "zh": "输出"
+      }
+    ],
+    "stateBits": 0
+  },
+  "gates": 1,
+  "latch": 0,
+  "netlist": null,
+  "dependencies": [],
+  "verification": {
+    "level": 0,
+    "evidence": {
+      "en": "",
+      "zh": ""
+    }
+  }
+}

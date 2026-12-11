@@ -1,0 +1,70 @@
+{
+  "schemaVersion": "1.0",
+  "id": "mux-2to1",
+  "name": "mux-2to1",
+  "version": "1.0.0",
+  "title": {
+    "en": "2-to-1 multiplexer",
+    "zh": "二选一多路复用器"
+  },
+  "description": {
+    "en": "Selects one of two inputs: y = a when sel is 0, y = b when sel is 1. Built as NOT sel, two NANDs and a final NAND.",
+    "zh": "在两个输入中选择一个：sel 为 0 时 y = a，为 1 时 y = b。由非门、两个 NAND 门和一个末级 NAND 门构成。"
+  },
+  "category": "logic",
+  "tags": [
+    "mux",
+    "multiplexer",
+    "select"
+  ],
+  "author": "CircuitDepot seeds",
+  "license": "CC0-1.0",
+  "referenceOnly": false,
+  "provenance": "CircuitDepot seed set; matches the Sillu lesson 5 shape.",
+  "chains": [
+    "bsc",
+    "xlayer"
+  ],
+  "interface": {
+    "inputs": [
+      {
+        "name": "a",
+        "en": "Input when sel = 0",
+        "zh": "sel = 0 时的输入"
+      },
+      {
+        "name": "b",
+        "en": "Input when sel = 1",
+        "zh": "sel = 1 时的输入"
+      },
+      {
+        "name": "sel",
+        "en": "Select bit",
+        "zh": "选择位"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "y",
+        "en": "Selected input",
+        "zh": "选中的输入"
+      }
+    ],
+    "stateBits": 0
+  },
+  "gates": 4,
+  "latch": 0,
+  "netlist": {
+    "hex": "00000004000004000000020000050000000300000400000006000007",
+    "sha256": "6529d677dbf67d3e527cbb9f42789068d59a7e95bf26ea47f058f94fb23fcbd9"
+  },
+  "dependencies": [],
+  "verification": {
+    "level": 2,
+    "evidence": {
+      "en": "Exhaustive: all 8 input combinations checked on 2026-12-10.",
+      "zh": "穷举验证：2026-12-10 已检查全部 8 种输入组合。"
+    },
+    "live": null
+  }
+}

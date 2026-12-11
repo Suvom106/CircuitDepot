@@ -1,0 +1,141 @@
+{
+  "schemaVersion": "1.0",
+  "id": "popcount-8",
+  "name": "popcount-8",
+  "version": "0.0.0-ref",
+  "title": {
+    "en": "popcount-8",
+    "zh": "popcount-8（位计数）"
+  },
+  "description": {
+    "en": "Counts the 1-bits in an 8-bit input and returns the count as a 4-bit number. A real circuit already on BNB Chain, used as the worked example in the TAP-02 test vectors.",
+    "zh": "统计 8 位输入中 1 的个数，并以 4 位数返回计数。这是一个已经部署在 BNB Chain 上的真实电路，被用作 TAP-02 测试向量中的示例。"
+  },
+  "category": "arithmetic",
+  "tags": [
+    "popcount",
+    "bit-count",
+    "8-bit"
+  ],
+  "author": "On-chain example (TAP-02 vectors)",
+  "license": "Reference listing (see source)",
+  "referenceOnly": true,
+  "sourceUrl": "https://github.com/TapeOutProtocol/TAPs",
+  "provenance": "TAP-02 test vectors (TapeOutProtocol/TAPs). Reference-only listing.",
+  "chains": [
+    "bsc"
+  ],
+  "interface": {
+    "inputs": [
+      {
+        "name": "x0",
+        "en": "Bit 0 of the 8-bit input (x0 = least significant)",
+        "zh": "8 位输入的第 0 位（x0 为最低位）"
+      },
+      {
+        "name": "x1",
+        "en": "Bit 1 of the 8-bit input (x0 = least significant)",
+        "zh": "8 位输入的第 1 位（x0 为最低位）"
+      },
+      {
+        "name": "x2",
+        "en": "Bit 2 of the 8-bit input (x0 = least significant)",
+        "zh": "8 位输入的第 2 位（x0 为最低位）"
+      },
+      {
+        "name": "x3",
+        "en": "Bit 3 of the 8-bit input (x0 = least significant)",
+        "zh": "8 位输入的第 3 位（x0 为最低位）"
+      },
+      {
+        "name": "x4",
+        "en": "Bit 4 of the 8-bit input (x0 = least significant)",
+        "zh": "8 位输入的第 4 位（x0 为最低位）"
+      },
+      {
+        "name": "x5",
+        "en": "Bit 5 of the 8-bit input (x0 = least significant)",
+        "zh": "8 位输入的第 5 位（x0 为最低位）"
+      },
+      {
+        "name": "x6",
+        "en": "Bit 6 of the 8-bit input (x0 = least significant)",
+        "zh": "8 位输入的第 6 位（x0 为最低位）"
+      },
+      {
+        "name": "x7",
+        "en": "Bit 7 of the 8-bit input (x0 = least significant)",
+        "zh": "8 位输入的第 7 位（x0 为最低位）"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "count0",
+        "en": "Bit 0 of the count (0 to 8)",
+        "zh": "计数的第 0 位（0 到 8）"
+      },
+      {
+        "name": "count1",
+        "en": "Bit 1 of the count (0 to 8)",
+        "zh": "计数的第 1 位（0 到 8）"
+      },
+      {
+        "name": "count2",
+        "en": "Bit 2 of the count (0 to 8)",
+        "zh": "计数的第 2 位（0 到 8）"
+      },
+      {
+        "name": "count3",
+        "en": "Bit 3 of the count (0 to 8)",
+        "zh": "计数的第 3 位（0 到 8）"
+      }
+    ],
+    "stateBits": 0
+  },
+  "gates": 55,
+  "latch": 0,
+  "dependencies": [],
+  "verification": {
+    "level": 4,
+    "evidence": {
+      "en": "L4 (sampled): live circuitInfo, netlist hash and sample evals read on BNB Chain at block 138,528,488 — see the live evidence panel below. First catalogued as the worked example in the TAP-02 test vectors.",
+      "zh": "L4（抽样）：已在区块 138,528,488 实时读取 BNB Chain 上的 circuitInfo、网表哈希与抽样 eval——见下方实时证据面板。最初作为 TAP-02 测试向量中的示例收录。"
+    },
+    "live": {
+      "block": 138528488,
+      "info": "nIn 8 · nOut 4 · nState 0 · gateCount 55 · netlist 385 bytes (55 × 7, pure NAND)",
+      "samples": [
+        [
+          "0x00",
+          "0"
+        ],
+        [
+          "0x01",
+          "1"
+        ],
+        [
+          "0x0F",
+          "4"
+        ],
+        [
+          "0xB5",
+          "5"
+        ],
+        [
+          "0xFF",
+          "8"
+        ]
+      ],
+      "hashes": [
+        [
+          "netlist SHA-256",
+          "37527bf7d0d74e51bb6708202ec10a208029fdd9c3c7af8104fcebaea106a8b6"
+        ]
+      ],
+      "note": {
+        "en": "Live-read by this registry on 2026-12-10 via eth_call at the pinned block: circuitInfo matches the TAP-02 vectors exactly, the netlist decodes cleanly as 55 NAND records, and sampled evals (LSB-first packing) return the correct counts. The simulator on this page runs the same popcount function locally.",
+        "zh": "本注册库于 2026-12-10 通过 eth_call 在固定区块实时读取：circuitInfo 与 TAP-02 向量完全一致，网表干净地解码为 55 条 NAND 记录，抽样 eval（LSB 优先打包）返回正确计数。本页模拟器在本地运行相同的 popcount 函数。"
+      }
+    }
+  }
+}

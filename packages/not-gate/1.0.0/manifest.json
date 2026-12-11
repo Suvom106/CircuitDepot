@@ -1,0 +1,60 @@
+{
+  "schemaVersion": "1.0",
+  "id": "not-gate",
+  "name": "not-gate",
+  "version": "1.0.0",
+  "title": {
+    "en": "NOT gate",
+    "zh": "非门"
+  },
+  "description": {
+    "en": "Inverts one input. A single NAND with both inputs tied together, the first circuit in the Sillu TapeOut lessons.",
+    "zh": "将一个输入取反。两个输入接在一起的单个 NAND 门，是 Sillu TapeOut 课程中的第一个电路。"
+  },
+  "category": "logic",
+  "tags": [
+    "not",
+    "inverter",
+    "nand"
+  ],
+  "author": "CircuitDepot seeds",
+  "license": "CC0-1.0",
+  "referenceOnly": false,
+  "provenance": "CircuitDepot seed set; construction also in Sillu lesson 1.",
+  "chains": [
+    "bsc",
+    "xlayer"
+  ],
+  "interface": {
+    "inputs": [
+      {
+        "name": "a",
+        "en": "Input bit",
+        "zh": "输入位"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "y",
+        "en": "NOT a",
+        "zh": "a 取反"
+      }
+    ],
+    "stateBits": 0
+  },
+  "gates": 1,
+  "latch": 0,
+  "netlist": {
+    "hex": "00000002000002",
+    "sha256": "fca1c950857eb0450afdd8dd326cdef5646d4f5b8c0e8a1ad3a2a1df4dd9a7bf"
+  },
+  "dependencies": [],
+  "verification": {
+    "level": 2,
+    "evidence": {
+      "en": "Exhaustive: both input values checked against the reference truth table on 2026-12-10. Netlist hash pinned in the manifest.",
+      "zh": "穷举验证：2026-12-10 已将全部输入值与参考真值表核对。网表哈希固定在清单中。"
+    },
+    "live": null
+  }
+}

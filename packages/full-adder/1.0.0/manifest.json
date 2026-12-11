@@ -1,0 +1,76 @@
+{
+  "schemaVersion": "1.0",
+  "id": "full-adder",
+  "name": "full-adder",
+  "version": "1.0.0",
+  "title": {
+    "en": "Full adder",
+    "zh": "全加器"
+  },
+  "description": {
+    "en": "Adds two bits plus a carry-in. Two shared XOR stages, the carry taken as the NAND of the two stage NANDs: 9 NAND in total, the standard textbook minimum for this construction. Chain four through REF for a 4-bit adder.",
+    "zh": "将两个位与一个进位输入相加。两个共享的异或级，进位取两级 NAND 的 NAND，总共 9 个 NAND 门，是这一构造的教科书标准最少数。用 REF 串联四个即可得到 4 位加法器。"
+  },
+  "category": "arithmetic",
+  "tags": [
+    "adder",
+    "sum",
+    "carry",
+    "ripple"
+  ],
+  "author": "CircuitDepot seeds",
+  "license": "CC0-1.0",
+  "referenceOnly": false,
+  "provenance": "CircuitDepot seed set; count cross-checked with TapeSynth.",
+  "chains": [
+    "bsc",
+    "xlayer"
+  ],
+  "interface": {
+    "inputs": [
+      {
+        "name": "a",
+        "en": "Augend bit",
+        "zh": "被加数位"
+      },
+      {
+        "name": "b",
+        "en": "Addend bit",
+        "zh": "加数位"
+      },
+      {
+        "name": "cin",
+        "en": "Carry in",
+        "zh": "进位输入"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "sum",
+        "en": "a XOR b XOR cin",
+        "zh": "a 异或 b 异或 cin"
+      },
+      {
+        "name": "cout",
+        "en": "Carry out (majority)",
+        "zh": "进位输出（多数表决）"
+      }
+    ],
+    "stateBits": 0
+  },
+  "gates": 9,
+  "latch": 0,
+  "netlist": {
+    "hex": "000000020000030000000200000500000003000005000000060000070000000800000400000008000009000000040000090000000a00000b00000005000009",
+    "sha256": "045d42901668849d8cc7938fc6dd615d02e0ab89c3491f9c5e3a3aca00cb0f4b"
+  },
+  "dependencies": [],
+  "verification": {
+    "level": 2,
+    "evidence": {
+      "en": "Exhaustive: all 8 input combinations checked on 2026-12-10. Count agrees with TapeSynth and the standard textbook construction.",
+      "zh": "穷举验证：2026-12-10 已检查全部 8 种输入组合。门数与 TapeSynth 及教科书标准构造一致。"
+    },
+    "live": null
+  }
+}

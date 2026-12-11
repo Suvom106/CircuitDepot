@@ -1,0 +1,198 @@
+{
+  "schemaVersion": "1.0",
+  "id": "viperx-comparators-16",
+  "name": "viperx-comparators-16",
+  "version": "0.0.0-ref",
+  "title": {
+    "en": "ViperX 16-bit comparators",
+    "zh": "ViperX 16 位比较器"
+  },
+  "description": {
+    "en": "Four constant-threshold comparators that guard a trading agent on X Layer: leverage ≤ 20x, slippage ≤ 2% and drawdown ≤ 25% compare value ≤ constant, while the cooldown check compares value ≥ 10 s. Listed with attribution: the design is ViperX's, not ours.",
+    "zh": "四个常量阈值比较器，在 X Layer 上守护一个交易智能体：杠杆 ≤ 20 倍、滑点 ≤ 2%、回撤 ≤ 25% 都是数值 ≤ 常量的比较，冷却检查则是数值 ≥ 10 秒。此处为署名引用上架：设计属于 ViperX，并非我们原创。"
+  },
+  "category": "agent-policy",
+  "tags": [
+    "comparator",
+    "leverage",
+    "slippage",
+    "drawdown",
+    "cooldown",
+    "policy",
+    "16-bit"
+  ],
+  "author": "ViperX",
+  "license": "Reference listing (see source)",
+  "referenceOnly": true,
+  "sourceUrl": "https://docs.viperx.site",
+  "provenance": "ViperX, docs.viperx.site. Reference-only listing: credit and source stay with ViperX.",
+  "chains": [
+    "xlayer"
+  ],
+  "interface": {
+    "inputs": [
+      {
+        "name": "v0",
+        "en": "Bit 0 of the 16-bit value",
+        "zh": "16 位数值的第 0 位"
+      },
+      {
+        "name": "v1",
+        "en": "Bit 1 of the 16-bit value",
+        "zh": "16 位数值的第 1 位"
+      },
+      {
+        "name": "v2",
+        "en": "Bit 2 of the 16-bit value",
+        "zh": "16 位数值的第 2 位"
+      },
+      {
+        "name": "v3",
+        "en": "Bit 3 of the 16-bit value",
+        "zh": "16 位数值的第 3 位"
+      },
+      {
+        "name": "v4",
+        "en": "Bit 4 of the 16-bit value",
+        "zh": "16 位数值的第 4 位"
+      },
+      {
+        "name": "v5",
+        "en": "Bit 5 of the 16-bit value",
+        "zh": "16 位数值的第 5 位"
+      },
+      {
+        "name": "v6",
+        "en": "Bit 6 of the 16-bit value",
+        "zh": "16 位数值的第 6 位"
+      },
+      {
+        "name": "v7",
+        "en": "Bit 7 of the 16-bit value",
+        "zh": "16 位数值的第 7 位"
+      },
+      {
+        "name": "v8",
+        "en": "Bit 8 of the 16-bit value",
+        "zh": "16 位数值的第 8 位"
+      },
+      {
+        "name": "v9",
+        "en": "Bit 9 of the 16-bit value",
+        "zh": "16 位数值的第 9 位"
+      },
+      {
+        "name": "v10",
+        "en": "Bit 10 of the 16-bit value",
+        "zh": "16 位数值的第 10 位"
+      },
+      {
+        "name": "v11",
+        "en": "Bit 11 of the 16-bit value",
+        "zh": "16 位数值的第 11 位"
+      },
+      {
+        "name": "v12",
+        "en": "Bit 12 of the 16-bit value",
+        "zh": "16 位数值的第 12 位"
+      },
+      {
+        "name": "v13",
+        "en": "Bit 13 of the 16-bit value",
+        "zh": "16 位数值的第 13 位"
+      },
+      {
+        "name": "v14",
+        "en": "Bit 14 of the 16-bit value",
+        "zh": "16 位数值的第 14 位"
+      },
+      {
+        "name": "v15",
+        "en": "Bit 15 of the 16-bit value",
+        "zh": "16 位数值的第 15 位"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "pass",
+        "en": "1 when the value is within the limit",
+        "zh": "数值在限额内时为 1"
+      }
+    ],
+    "stateBits": 0
+  },
+  "gates": "37–42",
+  "latch": 0,
+  "dependencies": [],
+  "verification": {
+    "level": 4,
+    "evidence": {
+      "en": "L4 (sampled): live circuitInfo, netlist hashes and sample evals read on X Layer at block 78,100,744 — see the live evidence panel below. Exhaustive verification over all 65,536 inputs is ViperX’s own report, credited, not re-run here.",
+      "zh": "L4（抽样）：已在区块 78,100,744 实时读取 X Layer 上的 circuitInfo、网表哈希与抽样 eval——见下方实时证据面板。对全部 65,536 种输入的穷举验证是 ViperX 自己的报告，署名转述，此处未重跑。"
+    },
+    "live": {
+      "block": 78100744,
+      "info": "circuits 1–4: nIn 16 · nOut 1 · nState 0 · gateCount 38 / 41 / 37 / 42",
+      "samples": [
+        [
+          "c1 · 0",
+          "1"
+        ],
+        [
+          "c1 · 1000",
+          "1"
+        ],
+        [
+          "c1 · 65535",
+          "0"
+        ],
+        [
+          "c2 · 100",
+          "1"
+        ],
+        [
+          "c2 · 1000",
+          "0"
+        ],
+        [
+          "c3 · 1000",
+          "1"
+        ],
+        [
+          "c3 · 65535",
+          "0"
+        ],
+        [
+          "c4 · 1",
+          "0"
+        ],
+        [
+          "c4 · 20",
+          "1"
+        ]
+      ],
+      "hashes": [
+        [
+          "c1 leverage ≤ 20x",
+          "5ab74170ca8d8f5dbeceefd07b739177a7a755e315c277dc80818e1b17c17609"
+        ],
+        [
+          "c2 slippage ≤ 2%",
+          "7fd7ac5201d7e6b1e2b956e1334968ca844d7a9e887490bd65c0ba558388b680"
+        ],
+        [
+          "c3 drawdown ≤ 25%",
+          "a0e959da073002859bfd647d44dd11ab5ac34f279cfa32acca88294f7c960699"
+        ],
+        [
+          "c4 cooldown ≥ 10 s",
+          "4124dee438a99f8c123c1863ff862c5eb95c25693e80c1504a853d176859c279"
+        ]
+      ],
+      "note": {
+        "en": "Live-read by this registry on 2026-12-10 via eth_call (circuitInfo, netlist, eval) at the pinned block: gate counts match the docs exactly, netlists are pure NAND (gates × 7 bytes), and sampled evals follow the documented directions. Exact threshold scaling is not derivable from samples alone — pin scaling comes from the author docs, not from guessing. ViperX also reports all 65,536 inputs verified per comparator; that exhaustive claim is ViperX’s, repeated with attribution.",
+        "zh": "本注册库于 2026-12-10 通过 eth_call（circuitInfo、netlist、eval）在固定区块实时读取：门数与文档完全一致，网表为纯 NAND（门数 × 7 字节），抽样 eval 与文档方向一致。仅凭抽样无法推出确切的阈值缩放——引脚缩放以作者文档为准，不靠猜测。ViperX 另报告每个比较器已验证全部 65,536 种输入；这一穷举主张属于 ViperX，此处署名转述。"
+      }
+    }
+  }
+}

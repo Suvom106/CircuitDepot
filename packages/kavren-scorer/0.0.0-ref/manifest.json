@@ -1,0 +1,107 @@
+{
+  "schemaVersion": "1.0",
+  "id": "kavren-scorer",
+  "name": "kavren-scorer",
+  "version": "0.0.0-ref",
+  "title": {
+    "en": "Kavren weighted scorer (template)",
+    "zh": "Kavren 加权评分器（模板）"
+  },
+  "description": {
+    "en": "Eleven game-opponent circuits live on one X Layer processor, all built on one pattern: 8 feature bits feed a NAND adder tree that produces a score across 5–6 output bits. Kavren ships them as Circuit Studio templates with a remix gallery. Live-verified by this registry: all 11 gate counts (183–289) match the project's published table exactly, and eval returns a score for every circuit.",
+    "zh": "11 个游戏对手电路同在一个 X Layer 处理器上，全部建立在同一种模式上：8 个特征位进入一个 NAND 加法器树，产出分布在 5–6 个输出位上的分数。Kavren 以 Circuit Studio 模板加 remix 画廊的形式发布它们。本注册库已实时核实：全部 11 个门数（183–289）与项目公布的表格完全一致，且每个电路的 eval 都能返回分数。"
+  },
+  "category": "scorer",
+  "tags": [
+    "scorer",
+    "adder-tree",
+    "template",
+    "game",
+    "remix"
+  ],
+  "author": "Kavren",
+  "license": "Reference listing (see source)",
+  "referenceOnly": true,
+  "sourceUrl": "https://github.com/Megacollins/kavren",
+  "provenance": "Kavren, GitHub Megacollins/kavren (processor and gate-count table from HACKATHON.md). Reference-only listing: credit and design stay with Kavren.",
+  "chains": [
+    "xlayer"
+  ],
+  "interface": {
+    "inputs": [
+      {
+        "name": "f0",
+        "en": "Feature bit 0",
+        "zh": "特征位 0"
+      },
+      {
+        "name": "f1",
+        "en": "Feature bit 1",
+        "zh": "特征位 1"
+      },
+      {
+        "name": "f2",
+        "en": "Feature bit 2",
+        "zh": "特征位 2"
+      },
+      {
+        "name": "f3",
+        "en": "Feature bit 3",
+        "zh": "特征位 3"
+      },
+      {
+        "name": "f4",
+        "en": "Feature bit 4",
+        "zh": "特征位 4"
+      },
+      {
+        "name": "f5",
+        "en": "Feature bit 5",
+        "zh": "特征位 5"
+      },
+      {
+        "name": "f6",
+        "en": "Feature bit 6",
+        "zh": "特征位 6"
+      },
+      {
+        "name": "f7",
+        "en": "Feature bit 7",
+        "zh": "特征位 7"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "score[0..n]",
+        "en": "Weighted score bits — n = 5 on some circuits, 6 on others (see the circuit table and live evidence below)",
+        "zh": "加权分数位——某些电路 n = 5，另一些 n = 6（见下方电路表与实时证据）"
+      }
+    ],
+    "stateBits": 0
+  },
+  "gates": "183–289",
+  "latch": 0,
+  "dependencies": [],
+  "verification": {
+    "level": 4,
+    "evidence": {
+      "en": "L4: live circuitInfo and eval read on X Layer at block 78,138,611 for all 11 circuits — see the live evidence panel below. Every gate count matches the table published in the project's HACKATHON.md, and eval(0x00) returns a score for each circuit.",
+      "zh": "L4：已在区块 78,138,611 实时读取 X Layer 上全部 11 个电路的 circuitInfo 与 eval——见下方实时证据面板。每个门数都与项目 HACKATHON.md 公布的表格一致，且每个电路的 eval(0x00) 都能返回分数。"
+    },
+    "live": {
+      "block": 78138611,
+      "info": "circuits 1–11: nIn 8 · nOut 5–6 · nState 0 · gateCounts 239 / 252 / 185 / 242 / 239 / 221 / 218 / 247 / 183 / 289 / 207",
+      "samples": [
+        [
+          "circuits 1–11 · input 0x00",
+          "eval returns a score for all 11"
+        ]
+      ],
+      "hashes": [],
+      "note": {
+        "en": "Live-read by this registry on 2026-12-10 via eth_call at the pinned block, against the processor published in the project's HACKATHON.md: circuitInfo for circuits 1–11 returns 8 inputs, 5–6 outputs and 0 state bits each, and the gate counts match the HACKATHON.md table exactly, circuit by circuit. Eval on input 0x00 returns a score for all 11 circuits. No netlist hashes are pinned for this listing — the checks above are the evidence.",
+        "zh": "本注册库于 2026-12-10 通过 eth_call 在固定区块实时读取，对照项目 HACKATHON.md 公布的处理器：电路 1–11 的 circuitInfo 均为 8 个输入、5–6 个输出、0 个状态位，门数与 HACKATHON.md 表格逐电路完全一致。输入 0x00 时全部 11 个电路的 eval 都能返回分数。本上架未固定网表哈希——上方检查即为证据。"
+      }
+    }
+  }
+}

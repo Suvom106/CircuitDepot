@@ -1,0 +1,65 @@
+{
+  "schemaVersion": "1.0",
+  "id": "xor-gate",
+  "name": "xor-gate",
+  "version": "1.0.0",
+  "title": {
+    "en": "XOR gate",
+    "zh": "异或门"
+  },
+  "description": {
+    "en": "Outputs 1 when the inputs differ. The classic shared 4-NAND construction, also the sum bit of a half adder.",
+    "zh": "两个输入不同时输出 1。经典的共享式 4 个 NAND 门构造，同时也是半加器的和位。"
+  },
+  "category": "logic",
+  "tags": [
+    "xor",
+    "adder",
+    "nand"
+  ],
+  "author": "CircuitDepot seeds",
+  "license": "CC0-1.0",
+  "referenceOnly": false,
+  "provenance": "CircuitDepot seed set; count cross-checked with TapeSynth.",
+  "chains": [
+    "bsc",
+    "xlayer"
+  ],
+  "interface": {
+    "inputs": [
+      {
+        "name": "a",
+        "en": "First input",
+        "zh": "第一个输入"
+      },
+      {
+        "name": "b",
+        "en": "Second input",
+        "zh": "第二个输入"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "y",
+        "en": "a XOR b",
+        "zh": "a 异或 b"
+      }
+    ],
+    "stateBits": 0
+  },
+  "gates": 4,
+  "latch": 0,
+  "netlist": {
+    "hex": "00000002000003000000020000040000000300000400000005000006",
+    "sha256": "d3f8f3a8316a49023a82436e92607f77a51e7f1b96b614b3d71417372f3f6a9f"
+  },
+  "dependencies": [],
+  "verification": {
+    "level": 2,
+    "evidence": {
+      "en": "Exhaustive: all 4 input combinations checked on 2026-12-10. Count agrees with TapeSynth (Mosfikur).",
+      "zh": "穷举验证：2026-12-10 已检查全部 4 种输入组合。门数与 TapeSynth（Mosfikur）一致。"
+    },
+    "live": null
+  }
+}
