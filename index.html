@@ -991,12 +991,12 @@ button.try-line:hover{text-decoration:underline}
           <span class="publish-kicker" data-i18n="pubKicker">Publish · For builders</span>
           <div class="publish-head">
             <h2 id="publishTitle"><span data-i18n="pubTitle">Publish a package</span> <em data-i18n="pubTitleEm">— share your circuit</em></h2>
-            <p data-i18n="pubSub">Publishing will run through a public GitHub repo: one folder per package version, submitted as a pull request. The repo isn't public yet, so publishing isn't open today — the steps below show how it will work, and the generator already drafts a starting manifest.</p>
+            <p data-i18n="pubSub">Publishing is open through the public GitHub repo: one folder per package version, submitted as a pull request. Fork the repo, add your package, and open a PR — the generator below drafts a starting manifest.</p>
           </div>
           <div class="publish-actions">
             <a class="btn primary" href="#tools" data-i18n="pubCtaManifest">Draft a manifest →</a>
             <a class="btn" href="#publish-steps" data-i18n="pubCtaSteps">See the 4 steps</a>
-            <a class="btn" href="https://x.com/Zexo_hype" target="_blank" rel="noopener" data-i18n="pubNotify">Get notified when the repo opens</a>
+            <a class="btn" href="https://github.com/Suvom106/CircuitDepot" target="_blank" rel="noopener" data-i18n="pubNotify">Open the GitHub repo →</a>
             <a class="btn ghost" href="#registry" data-i18n="pubCtaBrowse">Browse circuits first</a>
           </div>
           <div class="publish-meta">
@@ -1010,7 +1010,7 @@ button.try-line:hover{text-decoration:underline}
             <div class="step">
               <span class="n">01</span>
               <h3 data-i18n="s1T">Fork and add your folder</h3>
-              <p data-i18n="s1B">Fork the registry repo when it opens and add your design in a new folder. A published name and version never change: fixes ship as a new version.</p>
+              <p data-i18n="s1B">Fork the registry repo and add your design in a new folder. A published name and version never change: fixes ship as a new version.</p>
               <ul><li><code>packages/&lt;name&gt;/&lt;version&gt;/manifest.json</code></li><li><code>README.md</code> · <code>README.zh-CN.md</code></li></ul>
             </div>
             <div class="step">
@@ -1041,7 +1041,7 @@ button.try-line:hover{text-decoration:underline}
           <div class="publish-bottom" id="publishBottom">
             <div>
               <h3 data-i18n="pubBottomT">Ready to publish? Start with a manifest.</h3>
-              <p data-i18n="pubBottomB">The generator drafts a manifest in seconds. Copy it, fill in the netlist hex and hash from your real TAP-02 encoding, and open your PR when the repo opens.</p>
+              <p data-i18n="pubBottomB">The generator drafts a manifest in seconds. Copy it, fill in the netlist hex and hash from your real TAP-02 encoding, and open your PR on GitHub.</p>
             </div>
             <a class="btn" href="#tools" data-i18n="pubBottomCta">Open manifest generator →</a>
           </div>
@@ -1324,9 +1324,9 @@ en:{
   pubTitle:"Publish a package", pubTitleEm:"— share your circuit", pubKicker:"Publish · For builders",
   pubCtaManifest:"Draft a manifest →", pubCtaSteps:"See the 4 steps", pubCtaBrowse:"Browse circuits first",
   pubMeta1B:"4 steps", pubMeta1:"from folder to merged PR", pubMeta2B:"CI-checked", pubMeta2:"schema, hash & on-chain proof", pubMeta3B:"Immutable", pubMeta3:"name + version never change",
-  pubStepsLabel:"How publishing works", pubBottomT:"Ready to publish? Start with a manifest.", pubBottomB:"The generator drafts a manifest in seconds. Copy it, fill in the netlist hex and hash from your real TAP-02 encoding, and open your PR when the repo opens.", pubBottomCta:"Open manifest generator →",
-  pubSub:"Publishing will run through a public GitHub repo: one folder per package version, submitted as a pull request. The repo isn't public yet, so publishing isn't open today — the steps below show how it will work, and the generator already drafts a starting manifest.",
-  s1T:"Fork and add your folder", s1B:"Fork the registry repo when it opens and add your design in a new folder. A published name and version never change: fixes ship as a new version.",
+  pubStepsLabel:"How publishing works", pubBottomT:"Ready to publish? Start with a manifest.", pubBottomB:"The generator drafts a manifest in seconds. Copy it, fill in the netlist hex and hash from your real TAP-02 encoding, and open your PR on GitHub.", pubBottomCta:"Open manifest generator →",
+  pubSub:"Publishing is open through the public GitHub repo: one folder per package version, submitted as a pull request. Fork the repo, add your package, and open a PR — the generator below drafts a starting manifest.",
+  s1T:"Fork and add your folder", s1B:"Fork the registry repo and add your design in a new folder. A published name and version never change: fixes ship as a new version.",
   s2T:"Write the manifest", s2B:"One JSON file: bilingual title and description, pins, the TAP-02 netlist, test vectors, deployments, provenance. Copy any seed package's manifest as a starting point.",
   s3T:"Open the pull request", s3B:"CI runs before anyone reviews. The author owns later updates via CODEOWNERS; a maintainer merges. Bad releases are marked deprecated, never silently deleted.",
   s4T:"What CI checks",
@@ -1400,7 +1400,7 @@ en:{
   tryIt:"Try it", viewIt:"View details",
   deepTitle:"For builders: the deep dive",
   deepSub:"Everything past the first screen, collapsed: the verified commons, the 3-minute demo, the future plan and BEM loop, honest metrics, compatibility, builder tools, and the TAP-02 format. Open only what you need.",
-  pubNotify:"Get notified when the repo opens",
+  pubNotify:"Open the GitHub repo →",
   legendOnChain:"deployment read live, hash + block pinned", legendTested:"every input checked in the evaluator", legendListed:"manifest only, not yet checked",
   clearAll:"Clear search & filters", resetFilters:"Reset search & filters",
   schemaTitle:"Manifest schema & registry rules",
@@ -1484,9 +1484,9 @@ zh:{
   pubTitle:"发布电路包", pubTitleEm:"—— 分享你的电路", pubKicker:"发布 · 面向开发者",
   pubCtaManifest:"起草清单 →", pubCtaSteps:"查看 4 个步骤", pubCtaBrowse:"先浏览电路",
   pubMeta1B:"4 步", pubMeta1:"从文件夹到合并 PR", pubMeta2B:"CI 已检查", pubMeta2:"模式、哈希与链上证明", pubMeta3B:"不可变", pubMeta3:"名称 + 版本永不更改",
-  pubStepsLabel:"发布如何运作", pubBottomT:"准备发布？从清单开始。", pubBottomB:"生成器几秒内起草一份清单。复制它，填入真实 TAP-02 编码的网表十六进制与哈希，仓库公开后即可提交 PR。", pubBottomCta:"打开清单生成器 →",
-  pubSub:"发布将通过公开的 GitHub 仓库进行：每个版本一个文件夹，以拉取请求（PR）提交。仓库尚未公开，今天还不能发布——下方步骤展示了运作方式，生成器已可起草起始清单。",
-  s1T:"Fork 并添加你的文件夹", s1B:"仓库公开后，Fork 它并在新文件夹下添加你的设计。已发布的名称与版本永不更改，修复以新版本发布。",
+  pubStepsLabel:"发布如何运作", pubBottomT:"准备发布？从清单开始。", pubBottomB:"生成器几秒内起草一份清单。复制它，填入真实 TAP-02 编码的网表十六进制与哈希，即可在 GitHub 提交 PR。", pubBottomCta:"打开清单生成器 →",
+  pubSub:"发布已通过公开的 GitHub 仓库开放：每个版本一个文件夹，以拉取请求（PR）提交。Fork 仓库、添加你的包并提交 PR——下方生成器可起草起始清单。",
+  s1T:"Fork 并添加你的文件夹", s1B:"Fork 仓库并在新文件夹下添加你的设计。已发布的名称与版本永不更改，修复以新版本发布。",
   s2T:"编写清单文件", s2B:"一个 JSON 文件：双语标题与说明、引脚、TAP-02 网表、测试向量、部署与来源。复制任意种子包的清单即可作为起点。",
   s3T:"提交拉取请求", s3B:"CI 先于评审在 PR 上运行。作者通过 CODEOWNERS 负责后续更新，由维护者合并。有问题的版本标记为弃用，永不悄悄删除。",
   s4T:"CI 检查什么",
@@ -1560,7 +1560,7 @@ zh:{
   tryIt:"试一试", viewIt:"查看详情",
   deepTitle:"开发者专区：深入细节",
   deepSub:"第一屏之后的一切，都已折叠收起：为什么这是一个已验证的公共资源库、3 分钟演示流程、未来计划（含 BEM 循环与诚实指标）、兼容性、开发者工具，以及底层的 TAP-02 格式。只打开你需要看的部分。",
-  pubNotify:"仓库公开时通知我",
+  pubNotify:"打开 GitHub 仓库 →",
   legendOnChain:"部署已实时读取，哈希与区块已固定", legendTested:"每种输入都已在求值器中检查", legendListed:"只有清单，尚未检查",
   clearAll:"清除搜索与筛选", resetFilters:"重置搜索与筛选",
   schemaTitle:"清单模式与注册库规则",
